@@ -9,6 +9,6 @@ export class FooterComponent
 {
 
   title:string='Employee Profile Card';
-  year:number=206
+  year:number=2026
 
 }
