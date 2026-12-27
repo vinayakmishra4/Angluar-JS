@@ -1,10 +1,11 @@
 .footer {
   width: 100%;
-  padding: 16px 24px;
+  padding: 18px 24px;
   box-sizing: border-box;
-  background-color: #1f2937;
+  background: linear-gradient(120deg, #0f172a, #1e293b);
   color: #f9fafb;
   text-align: center;
+  border-top: 1px solid rgba(147, 197, 253, 0.3);
 }
 
 .footer p {
@@ -12,8 +13,10 @@
   font-family: Arial, Helvetica, sans-serif;
   font-size: 14px;
   line-height: 1.5;
+  color: #cbd5e1;
 }
 
 .footer strong {
   margin-right: 4px;
+  color: #93c5fd;
 }

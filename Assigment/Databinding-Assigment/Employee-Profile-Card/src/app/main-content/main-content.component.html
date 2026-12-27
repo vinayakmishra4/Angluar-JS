@@ -76,7 +76,13 @@
     <section class="status">
 
         <label for="status"> Employee Status :</label>
-        <button id="status" type="button" (click)="toggleStatus()">
+        <button
+            id="status"
+            type="button"
+            [class.active]="Employeestatus"
+            [class.inactive]="!Employeestatus"
+            (click)="toggleStatus()"
+        >
             {{ Employeestatus ? 'Active' : 'Inactive' }}
         </button>
         

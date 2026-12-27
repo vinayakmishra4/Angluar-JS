@@ -1,0 +1,22 @@
+.containner {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.containner > .main-content {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 85% 12%, rgba(219, 234, 254, 0.7), transparent 32%),
+    transparent;
+}
+
+@media (max-width: 600px) {
+  .containner > .main-content {
+    padding: 10px 0;
+  }
+}
