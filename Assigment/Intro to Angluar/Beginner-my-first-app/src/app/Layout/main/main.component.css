@@ -1,0 +1,35 @@
+:host {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.main {
+  padding: 1rem 1.5rem;
+  background: white;
+  border-top: 4px solid #2456a6;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(23, 44, 73, 0.1);
+}
+
+.main img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+p {
+  margin: 0;
+  padding: 0.875rem 0;
+  line-height: 1.5;
+}
+
+p + p {
+  border-top: 1px solid #e2e8f0;
+}
+
+p:first-of-type {
+  color: #2456a6;
+  font-size: 1.2rem;
+  font-weight: bold;
+}

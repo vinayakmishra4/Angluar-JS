@@ -1,0 +1,22 @@
+.footer {
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  background: rgba(17, 23, 38, 0.92);
+  text-align: center;
+}
+
+p {
+  margin: 0;
+  padding: 18px 20px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  p {
+    padding: 16px;
+    font-size: 0.8rem;
+  }
+}

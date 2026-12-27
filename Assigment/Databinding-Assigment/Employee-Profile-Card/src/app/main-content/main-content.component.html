@@ -1,5 +1,92 @@
-<section class="main-content">
+<div class="main-content">
 
+    <section class="employeeid">
+        
+        <label for="employeeId">Employee ID </label>
+        <input
+            id="employeeId"
+            type="text"
+            [value]="employeeId"
+            readonly
+        />
+        <button type="button" (click)="regenerateId()">Generate New ID</button>
+
+    </section>
     
+    <section class="name">
+    
+        <label for="name">Employee Name : </label>
+        <input type="text" class="name" [(ngModel)]="name" placeholder="Enter your name">
+    
+    </section>
+    
+    <section class="eamiladdress">
+    
+        <label for="email">Employee Email Address : </label>
+        <input type="email" class="email" [(ngModel)]="EmailAddress" placeholder="Enter the Email Address">
+    
+    </section>
 
-</section>
+    <section class="desgination">
+        
+        <label for="designation">Employee Designation : </label>
+        <select
+            id="designation"
+            class="designation"
+            [(ngModel)]="designation"
+        >
+        
+            <option value="" disabled>Select a designation</option>
+                <option *ngFor="let jobTitle of designations" [value]="jobTitle">
+                    {{ jobTitle }}
+                </option>
+        
+        </select>
+
+    </section>
+
+    <section class="department">
+
+        <label for="department">Department : </label>
+        <select
+            id="department"
+            class="department"
+            [(ngModel)]="department"
+        >
+            
+            <option value="" disabled>Select a department</option>
+            <option *ngFor="let departmentName of departments" [value]="departmentName">
+                {{ departmentName }}
+            </option>
+        
+        </select>
+    
+    </section>
+
+    <section class="salary">
+
+        <label for="salary"> Salary : </label>
+        <input type="number" class="salary" [(ngModel)]="esalary" readonly>
+        <button type="button" class="increase"  (click)="salaryincres()" [disabled]="esalary >=200000"> + 5,000 </button>
+        <button type="button" class="decrease" (click)="salarydecres()" [disabled]="esalary <= 20000" > - 5,000 </button>
+        <p><strong>Employee Salary :</strong> {{esalary}} </p>
+
+    </section>
+
+    <section class="status">
+
+        <label for="status"> Employee Status :</label>
+        <button id="status" type="button" (click)="toggleStatus()">
+            {{ Employeestatus ? 'Active' : 'Inactive' }}
+        </button>
+        
+    </section>
+
+    <section class="submit">
+
+        <button class="submit" type="submit"> Submit </button>
+        <button class="edit" type="edit"> Edit </button>
+        <button class="reset" type="reset" (click)="onreset()"> Reset </button>
+
+    </section>
+</div>

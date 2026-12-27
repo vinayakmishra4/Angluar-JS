@@ -1,0 +1,50 @@
+.banner {
+  color: #f8f7ff;
+  background: linear-gradient(90deg, #332c70, #5948b7);
+}
+
+.banner-inner {
+  width: min(1440px, calc(100% - 48px));
+  min-height: 42px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+p {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.offer span {
+  margin-right: 8px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #e5dcff;
+  background: rgba(15, 17, 36, 0.55);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.delivery {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 640px) {
+  .banner-inner {
+    width: calc(100% - 32px);
+    min-height: 62px;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .delivery {
+    font-size: 0.78rem;
+  }
+}

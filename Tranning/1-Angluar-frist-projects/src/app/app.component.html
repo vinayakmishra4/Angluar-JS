@@ -1,0 +1,16 @@
+<h1>{{ title }}</h1>
+
+<p>Hello! My name is Vinayak. I am learning Angular through Pro Academy.</p>
+<a href="https://www.youtube.com/watch?v=p4FKy9Kj9dY&amp;list=PL1BztTYDF-QNlGo5-g65Xj1mINHYk_FM9&amp;index=4">
+  Youtube Playlist for Learning
+</a>
+
+<div class="counter-controls">
+  <div class="count-row">
+    <button type="button" (click)="countdec()" aria-label="Decrease count">-</button>
+    <label>Count: {{ count }}</label>
+    <button type="button" (click)="countinc()" aria-label="Increase count">+</button>
+  </div>
+  <button type="button" (click)="reset()" aria-label="Reset">Reset</button>
+</div>
+<router-outlet></router-outlet>

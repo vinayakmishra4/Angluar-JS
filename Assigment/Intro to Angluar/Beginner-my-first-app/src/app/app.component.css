@@ -1,0 +1,27 @@
+.contianer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header,
+.footer {
+  text-align: center;
+  color: white;
+  padding: 1rem;
+}
+
+.header {
+  background: #2456a6;
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.footer {
+  background: #172c49;
+}

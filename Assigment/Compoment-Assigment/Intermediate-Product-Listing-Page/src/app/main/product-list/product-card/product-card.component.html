@@ -1,0 +1,31 @@
+<article class="product-card">
+  <div class="product-image" role="img" aria-label="Wireless headphones">
+    <span aria-hidden="true">{{ product?.image }}</span>
+  </div>
+  <app-offer-badge
+    [originalPrice]="product?.originalPrice"
+    [sellingPrice]="product?.sellingPrice"
+  >
+  </app-offer-badge>
+  <h3>{{ product?.name }}</h3>
+  <p class="product-description">{{ product?.description }}</p>
+  <div class="price">
+    <span class="selling-price">₹ {{ product?.sellingPrice }}</span>
+    <span class="original-price"> ₹ {{ product?.originalPrice }}</span>
+  </div>
+  <div class="product-meta">
+    <p class="rating" aria-label="Rated out of 5">
+      <span aria-hidden="true">⭐</span> {{ product?.rating }}
+    </p>
+    <span class="stock-status" [class.out-of-stock]="!product?.inStock">
+      {{ product?.inStock ? "In Stock" : "Out of Stock" }}
+    </span>
+  </div>
+  <button
+    class="add-to-cart"
+    type="button"
+    [disabled]="!product || !product.inStock"
+  >
+    Add to Cart
+  </button>
+</article>
