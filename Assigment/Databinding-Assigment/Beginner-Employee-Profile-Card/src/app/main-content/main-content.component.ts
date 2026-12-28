@@ -13,12 +13,12 @@ export class MainContentComponent implements OnInit
   private idService = inject(EmployeeIdService);
 
   // Employee deatils
-  name:string=' ';
-  employeeId: string = ' ';
-  EmailAddress:string=' ';
+  name:string='';
+  employeeId: string ='';
+  EmailAddress:string='';
 
   // Employee Desgination
-  designation:string=' ';
+  designation:string='';
   designations: string[] =
   [
     'Software Developer',

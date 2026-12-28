@@ -68,7 +68,7 @@
         <label for="salary"> Salary : </label>
         <input type="number" class="salary" [(ngModel)]="esalary" readonly>
         <button type="button" class="increase"  (click)="salaryincres()" [disabled]="esalary >=200000"> + 5,000 </button>
-        <button type="button" class="decrease" (click)="salarydecres()" [disabled]="esalary <= 20000" > - 5,000 </button>
+        <button type="button" class="decrease" (click)="salarydecres()" [disabled]="esalary <= 0" > - 5,000 </button>
         <p><strong>Employee Salary :</strong> {{esalary}} </p>
 
     </section>
@@ -90,8 +90,6 @@
 
     <section class="submit">
 
-        <button class="submit" type="submit"> Submit </button>
-        <button class="edit" type="edit"> Edit </button>
         <button class="reset" type="reset" (click)="onreset()"> Reset </button>
 
     </section>
