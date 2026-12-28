@@ -1,0 +1,16 @@
+<div class="ekart--search--product">
+
+  <!-- One way : Using the event and property binding -->  
+  <!-- <input class="ekart-search-product-input" [value]="searchText" (input)="updatesreach($event)"  type="text"> -->
+  
+  <!--Second Way : Two way binding using ngmodel-->
+  <input class="ekart-search-product-input" [(ngModel)]="searchText" type="text">
+  <button class="btn btn-search">Search</button>
+
+</div>
+
+<div class="ekart-search-result-for">
+  
+  <strong>Search result for:</strong> {{ searchText }}
+
+</div>

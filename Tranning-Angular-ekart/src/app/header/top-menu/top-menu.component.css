@@ -1,0 +1,21 @@
+.ekart--top--bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 30px;
+  height: 38px;
+  padding: 0 30px;
+  background-color: #36363d;
+  box-sizing: border-box;
+}
+
+.ekart--top--bar a {
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.ekart--top--bar a:hover,
+.ekart--menu a:hover {
+  color: #ffd800;
+}

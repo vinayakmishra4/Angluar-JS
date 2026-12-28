@@ -1,0 +1,28 @@
+:host {
+  text-align: center;
+}
+
+.ekart--menu {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex: none;
+}
+
+.ekart--menu a {
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ekart--menu a:hover {
+  text-align: center;
+  color: #ffd800;
+}

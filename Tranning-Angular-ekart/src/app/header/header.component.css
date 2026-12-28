@@ -1,0 +1,82 @@
+.ekart--header {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 96px;
+  background-color: #28282b;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.ekart-logo {
+  display: flex;
+  align-items: center;
+  width: 20%;
+  min-width: 180px;
+  padding: 0 30px;
+  font-size: 38px;
+  font-weight: bold;
+  text-transform: lowercase;
+  box-sizing: border-box;
+}
+
+.ekart--header--nav {
+  width: 80%;
+  box-sizing: border-box;
+}
+
+.ekart--bottom--bar {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(100% - 38px);
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.ekart--search-bar {
+  display: flex;
+  align-items: center;
+  margin-left: 30px;
+  min-width: 270px;
+}
+
+.ekart-search-box {
+  width: 220px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #c5c5c5;
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.ekart-search-box:focus {
+  border-color: #ffd800;
+}
+
+.ekart--search--btn {
+  height: 34px;
+  width: 44px;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  background-color: #ffd800;
+  color: #28282b;
+  cursor: pointer;
+}
+
+.ekart--search-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
