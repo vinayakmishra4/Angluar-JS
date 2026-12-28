@@ -11,7 +11,7 @@
     <input id="employeeId" type="text" [value]="employeeId" readonly />
 
     <!-- Event Binding -->
-    <button type="button" (click)="regenerateId()">Generate New ID</button>
+    <button type="button" (click)="generateEmployeeId()">Generate New ID</button>
   </section>
 
   <!-- Employee Name -->
@@ -23,7 +23,7 @@
       id="name"
       type="text"
       class="name"
-      [(ngModel)]="name"
+      [(ngModel)]="employeeName"
       placeholder="Enter your name"
     />
   </section>
@@ -37,7 +37,7 @@
       id="email"
       type="email"
       class="email"
-      [(ngModel)]="EmailAddress"
+      [(ngModel)]="employeeEmail"
       placeholder="Enter your email address"
     />
   </section>
@@ -47,7 +47,7 @@
     <label for="designation"> Employee Designation : </label>
 
     <!-- Two-Way Data Binding -->
-    <select id="designation" class="designation" [(ngModel)]="designation">
+    <select id="designation" class="designation" [(ngModel)]="employeeDesignation">
       <option value="" disabled>Select a designation</option>
 
       <option value="Software Developer">Software Developer</option>
@@ -81,7 +81,7 @@
     <label for="department">Department :</label>
 
     <!-- Two-Way Data Binding -->
-    <select id="department" class="department" [(ngModel)]="department">
+    <select id="department" class="department" [(ngModel)]="employeeDepartment">
       <option value="" disabled>Select a department</option>
 
       <option value="Engineering">Engineering</option>
@@ -115,7 +115,7 @@
       id="salary"
       type="number"
       class="salary"
-      [value]="esalary"
+      [value]="employeeSalary"
       readonly
     />
 
@@ -125,8 +125,8 @@
     <button
       type="button"
       class="increase"
-      (click)="salaryincres()"
-      [disabled]="esalary >= maximumSalary"
+      (click)="increaseSalary()"
+      [disabled]="employeeSalary >= maximumSalary"
     >
       + {{ salaryStep }}
     </button>
@@ -136,8 +136,8 @@
     <button
       type="button"
       class="decrease"
-      (click)="salarydecres()"
-      [disabled]="esalary <= minimumSalary"
+      (click)="decreaseSalary()"
+      [disabled]="employeeSalary <= minimumSalary"
     >
       - {{ salaryStep }}
     </button>
@@ -145,7 +145,7 @@
     <!-- String Interpolation -->
     <p>
       <strong>Employee Salary :</strong>
-      ₹{{ esalary }}
+      ₹{{ employeeSalary }}
     </p>
   </section>
 
@@ -157,19 +157,19 @@
     <button
       id="status"
       type="button"
-      [class.active]="Employeestatus"
-      [class.inactive]="!Employeestatus"
-      (click)="toggleStatus()"
+      [class.active]="isEmployeeActive"
+      [class.inactive]="!isEmployeeActive"
+      (click)="toggleEmployeeStatus()"
     >
       <!-- String Interpolation -->
-      {{ Employeestatus ? "Active" : "Inactive" }}
+      {{ isEmployeeActive ? "Active" : "Inactive" }}
     </button>
   </section>
 
   <!-- Reset Button -->
   <section class="submit">
     <!-- Event Binding -->
-    <button class="reset" type="button" (click)="onreset()">Reset</button>
+    <button class="reset" type="button" (click)="resetEmployeeDetails()">Reset</button>
   </section>
 
   <!-- ===================================== -->
@@ -182,17 +182,17 @@
     <!-- Employee Profile Picture -->
     <div class="profile-image">
       <!-- Property Binding -->
-      <img [src]="profileImage" [alt]="name || 'Employee Profile Picture'" />
+      <img [src]="employeeProfileImage" [alt]="employeeName || 'Employee Profile Picture'" />
     </div>
 
     <!-- Employee Name -->
     <h3>
-      {{ name || "Employee Name" }}
+      {{ employeeName || "Employee Name" }}
     </h3>
 
     <!-- Employee Designation -->
     <p class="profile-designation">
-      {{ designation || "Employee Designation" }}
+      {{ employeeDesignation|| "Employee Designation" }}
     </p>
 
     <!-- Employee Details -->
@@ -211,7 +211,7 @@
         <strong>Employee Name</strong>
 
         <span>
-          {{ name || "Not Provided" }}
+            {{ employeeName || "Not Provided" }}
         </span>
       </div>
 
@@ -220,7 +220,7 @@
         <strong>Email Address</strong>
 
         <span>
-          {{ EmailAddress || "Not Provided" }}
+            {{ employeeEmail || "Not Provided" }}
         </span>
       </div>
 
@@ -229,7 +229,7 @@
         <strong>Designation</strong>
 
         <span>
-          {{ designation || "Not Selected" }}
+            {{ employeeDesignation || "Not Selected" }}
         </span>
       </div>
 
@@ -238,7 +238,7 @@
         <strong>Department</strong>
 
         <span>
-          {{ department || "Not Selected" }}
+            {{ employeeDepartment || "Not Selected" }}
         </span>
       </div>
 
@@ -246,7 +246,7 @@
       <div class="profile-row">
         <strong>Employee Salary</strong>
 
-        <span class="profile-salary"> ₹{{ esalary }} </span>
+          <span class="profile-salary"> ₹{{ employeeSalary }} </span>
       </div>
 
       <!-- Employee Status -->
@@ -256,11 +256,11 @@
         <!-- Class Binding and Style Binding -->
         <span
           class="profile-status"
-          [class.status-active]="Employeestatus"
-          [class.status-inactive]="!Employeestatus"
-          [style.color]="Employeestatus ? 'green' : 'red'"
+            [class.status-active]="isEmployeeActive"
+            [class.status-inactive]="!isEmployeeActive"
+            [style.color]="isEmployeeActive ? 'green' : 'red'"
         >
-          {{ Employeestatus ? "Active" : "Inactive" }}
+            {{ isEmployeeActive ? "Active" : "Inactive" }}
         </span>
       </div>
     </div>
