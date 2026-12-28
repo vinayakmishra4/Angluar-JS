@@ -1,53 +1,99 @@
 <div class="container">
   <section class="productdetails">
-    
-    <img [src]="productimage.BlackPsyche">
+    <img [src]="productimage.BlackPsyche" />
 
     <div class="product-info">
-      <p class="brand">{{product.Brand}}</p>
-      <h2>{{product.ProductName}}</h2>
+      <p class="brand">{{ product.Brand }}</p>
+      <h2>{{ product.ProductName }}</h2>
 
       <div class="rating-row">
-        <span class="rating">{{product.ProductRating}} &#9733;</span>
-        <span>{{Rating}} Customer Ratings</span>
+        <span class="rating">{{ product.ProductRating }} &#9733;</span>
+        <span>{{ Rating }} Customer Ratings</span>
       </div>
 
       <div class="price-row">
-        <strong class="discounted-price">&#8377;{{getDiscountredprice()}}</strong>
-        <span class="original-price">&#8377;{{product.OriginalPrice}}</span>
-        <span class="discount">{{product.Discount}} % off</span>
+        <strong class="discounted-price"
+          >&#8377;{{ getDiscountredprice() }}</strong
+        >
+        <span class="original-price">&#8377;{{ product.OriginalPrice }}</span>
+        <span class="discount">{{ product.Discount }} % off</span>
       </div>
 
       <div class="details-grid">
         <div class="detail">
           <label>Product ID</label>
-          <p>{{product.ProductID}}</p>
+          <p>{{ product.ProductID }}</p>
         </div>
         <div class="detail">
           <label>Category</label>
-          <p>{{product.Category}}</p>
+          <p>{{ product.Category }}</p>
         </div>
         <div class="detail">
           <label>Brand</label>
-          <p>{{product.Brand}}</p>
+          <p>{{ product.Brand }}</p>
         </div>
         <div class="detail">
           <label>Wishlist</label>
-          <p>{{product.WishlistStatus}}</p>
+          <p>{{ product.WishlistStatus }}</p>
         </div>
       </div>
-
-      <div class="actions">
-        
-        <button type="button" class="increse" (click)="productincrease()" [disabled]="  product.Stock <= OringlStock ">+ 1</button>
-        <input type="number" class="qunatity" [(ngModel)]="OringlStock" readonly>
-        <button type="button" class="increse"(click)="productdecrease()" [disabled]="OringlStock <= 1">- 1</button>
-
-        
-
-        <button type="button" class="wishlist-button">Add to Wishlist</button>
-        <button type="button" class="cart-button">Add to Cart</button>
     </div>
+  </section>
+  <section class="quntatiy">
+    <div class="actions">
+      <button
+        type="button"
+        class="increse"
+        (click)="productincrease()"
+        [disabled]="product.Stock <= OringlStock"
+      >
+        + 1
+      </button>
+      <input
+        type="number"
+        class="qunatity"
+        [(ngModel)]="OringlStock"
+        readonly
+      />
+      <button
+        type="button"
+        class="increse"
+        (click)="productdecrease()"
+        [disabled]="OringlStock <= 1"
+      >
+        - 1
+      </button>
+    </div>
+  </section>
+
+  <section class="Coupon">
+    <label>Apply Coupon</label>
+    <div class="coupon-options" >
+      <label for="save100">
+        <input type="checkbox" id="save100"
+          [checked]="selectedCoupon === 'SAVE100'"
+          (change)="applyCoupon('SAVE100', $event)">
+        SAVE100 - &#8377;{{ Coupondetails.SAVE100 }} off
+      </label>
+      <label for="save200">
+        <input type="checkbox" id="save200"
+          [checked]="selectedCoupon === 'SAVE200'"
+          (change)="applyCoupon('SAVE200', $event)">
+        SAVE200 - &#8377;{{ Coupondetails.SAVE200 }} off
+      </label>
+      <label for="freedel">
+        <input type="checkbox" id="freedel"
+          [checked]="selectedCoupon === 'FREEDEL'"
+          (change)="applyCoupon('FREEDEL', $event)">
+        FREEDEL - Free delivery
+      </label>
+    </div>
+  </section>
+
+  <section class="custom">
+    <div class="actions">
+      <button type="button" class="wishlist-button">Add to Wishlist</button>
+      <button type="button" class="cart-button">Add to Cart</button>
     </div>
   </section>
 </div>

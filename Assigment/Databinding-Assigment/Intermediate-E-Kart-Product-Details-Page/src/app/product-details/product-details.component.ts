@@ -10,6 +10,7 @@ export class ProductDetailsComponent
     // Rating number
     Rating:number=5;
     OringlStock:number=1;
+    selectedCoupon:string='';
 
     //product details
     product=
@@ -34,6 +35,16 @@ export class ProductDetailsComponent
       //WhislistStatus
       WishlistStatus:'Not Added'
       
+    }
+
+    // Coupun on buy
+    Coupondetails=
+    {
+
+      SAVE100:100,
+      SAVE200:200,
+      FREEDEL:0
+
     }
 
     //Image colour
@@ -72,5 +83,12 @@ export class ProductDetailsComponent
     productdecrease()
     {
       this.OringlStock--;
+    }
+
+    applyCoupon(coupon:string,event:Event)
+    {
+      const checkbox = event.target as HTMLInputElement;
+
+      this.selectedCoupon = checkbox.checked ? coupon : '';
     }
 }
