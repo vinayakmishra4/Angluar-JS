@@ -1,81 +1,237 @@
 <div class="main-content">
 
+    <!-- ===================================== -->
+    <!-- EMPLOYEE INFORMATION SECTION          -->
+    <!-- ===================================== -->
+
+    <!-- Employee ID -->
     <section class="employeeid">
-        
-        <label for="employeeId">Employee ID </label>
+
+        <label for="employeeId">Employee ID :</label>
+
+        <!-- Property Binding -->
         <input
             id="employeeId"
             type="text"
             [value]="employeeId"
             readonly
         />
-        <button type="button" (click)="regenerateId()">Generate New ID</button>
+
+        <!-- Event Binding -->
+        <button
+            type="button"
+            (click)="regenerateId()">
+            Generate New ID
+        </button>
 
     </section>
-    
+
+
+    <!-- Employee Name -->
     <section class="name">
-    
-        <label for="name">Employee Name : </label>
-        <input type="text" class="name" [(ngModel)]="name" placeholder="Enter your name">
-    
-    </section>
-    
-    <section class="eamiladdress">
-    
-        <label for="email">Employee Email Address : </label>
-        <input type="email" class="email" [(ngModel)]="EmailAddress" placeholder="Enter the Email Address">
-    
+
+        <label for="name">Employee Name :</label>
+
+        <!-- Two-Way Data Binding -->
+        <input
+            id="name"
+            type="text"
+            class="name"
+            [(ngModel)]="name"
+            placeholder="Enter your name"
+        />
+
     </section>
 
-    <section class="desgination">
-        
-        <label for="designation">Employee Designation : </label>
+
+    <!-- Employee Email Address -->
+    <section class="emailaddress">
+
+        <label for="email">Employee Email Address :</label>
+
+        <!-- Two-Way Data Binding -->
+        <input
+            id="email"
+            type="email"
+            class="email"
+            [(ngModel)]="EmailAddress"
+            placeholder="Enter your email address"
+        />
+
+    </section>
+
+
+    <!-- Employee Designation -->
+    <section class="designation">
+
+        <label for="designation">
+            Employee Designation :
+        </label>
+
+        <!-- Two-Way Data Binding -->
         <select
             id="designation"
             class="designation"
             [(ngModel)]="designation"
         >
-        
-            <option value="" disabled>Select a designation</option>
-                <option *ngFor="let jobTitle of designations" [value]="jobTitle">
-                    {{ jobTitle }}
-                </option>
-        
+
+            <option value="" disabled>
+                Select a designation
+            </option>
+
+            <option value="Software Developer">
+                Software Developer
+            </option>
+
+            <option value="Project Manager">
+                Project Manager
+            </option>
+
+            <option value="Business Analyst">
+                Business Analyst
+            </option>
+
+            <option value="UI/UX Designer">
+                UI/UX Designer
+            </option>
+
+            <option value="Quality Assurance Engineer">
+                Quality Assurance Engineer
+            </option>
+
+            <option value="Human Resources Manager">
+                Human Resources Manager
+            </option>
+
+            <option value="Marketing Specialist">
+                Marketing Specialist
+            </option>
+
+            <option value="Sales Executive">
+                Sales Executive
+            </option>
+
+            <option value="Data Analyst">
+                Data Analyst
+            </option>
+
+            <option value="Customer Support Representative">
+                Customer Support Representative
+            </option>
+
         </select>
 
     </section>
 
+
+    <!-- Employee Department -->
     <section class="department">
 
-        <label for="department">Department : </label>
+        <label for="department">Department :</label>
+
+        <!-- Two-Way Data Binding -->
         <select
             id="department"
             class="department"
             [(ngModel)]="department"
         >
-            
-            <option value="" disabled>Select a department</option>
-            <option *ngFor="let departmentName of departments" [value]="departmentName">
-                {{ departmentName }}
+
+            <option value="" disabled>
+                Select a department
             </option>
-        
+
+            <option value="Engineering">
+                Engineering
+            </option>
+
+            <option value="Human Resources">
+                Human Resources
+            </option>
+
+            <option value="Finance">
+                Finance
+            </option>
+
+            <option value="Marketing">
+                Marketing
+            </option>
+
+            <option value="Sales">
+                Sales
+            </option>
+
+            <option value="Information Technology">
+                Information Technology
+            </option>
+
+            <option value="Operations">
+                Operations
+            </option>
+
+            <option value="Customer Support">
+                Customer Support
+            </option>
+
+            <option value="Research and Development">
+                Research and Development
+            </option>
+
+            <option value="Legal">
+                Legal
+            </option>
+
         </select>
-    
+
     </section>
 
+
+    <!-- Employee Salary -->
     <section class="salary">
 
-        <label for="salary"> Salary : </label>
-        <input type="number" class="salary" [(ngModel)]="esalary" readonly>
-        <button type="button" class="increase"  (click)="salaryincres()" [disabled]="esalary >=200000"> + 5,000 </button>
-        <button type="button" class="decrease" (click)="salarydecres()" [disabled]="esalary <= 0" > - 5,000 </button>
-        <p><strong>Employee Salary :</strong> {{esalary}} </p>
+        <label for="salary">Salary :</label>
+
+        <!-- Property Binding -->
+        <input
+            id="salary"
+            type="number"
+            class="salary"
+            [value]="esalary"
+            readonly
+        />
+
+        <!-- Event Binding and Property Binding -->
+        <button
+            type="button"
+            class="increase"
+            (click)="salaryincres()"
+            [disabled]="esalary >= 200000">
+            + 5,000
+        </button>
+
+        <!-- Disable button when salary reaches zero -->
+        <button
+            type="button"
+            class="decrease"
+            (click)="salarydecres()"
+            [disabled]="esalary <= 0">
+            - 5,000
+        </button>
+
+        <!-- String Interpolation -->
+        <p>
+            <strong>Employee Salary :</strong>
+            ₹{{ esalary }}
+        </p>
 
     </section>
 
+
+    <!-- Employee Status -->
     <section class="status">
 
-        <label for="status"> Employee Status :</label>
+        <label for="status">Employee Status :</label>
+
+        <!-- Class Binding and Event Binding -->
         <button
             id="status"
             type="button"
@@ -83,14 +239,159 @@
             [class.inactive]="!Employeestatus"
             (click)="toggleStatus()"
         >
+
+            <!-- String Interpolation -->
             {{ Employeestatus ? 'Active' : 'Inactive' }}
+
         </button>
-        
+
     </section>
 
+
+    <!-- Reset Button -->
     <section class="submit">
 
-        <button class="reset" type="reset" (click)="onreset()"> Reset </button>
+        <!-- Event Binding -->
+        <button
+            class="reset"
+            type="button"
+            (click)="onreset()">
+            Reset
+        </button>
 
     </section>
+
+
+    <!-- ===================================== -->
+    <!-- LIVE EMPLOYEE PROFILE PREVIEW         -->
+    <!-- ===================================== -->
+
+    <div class="employee-preview">
+
+        <h2>Employee Profile Preview</h2>
+
+
+        <!-- Employee Profile Picture -->
+        <div class="profile-image">
+
+            <!-- Property Binding -->
+            <img
+                [src]="imageurl"
+                [alt]="name || 'Employee Profile Picture'"
+            />
+
+        </div>
+
+
+        <!-- Employee Name -->
+        <h3>
+            {{ name || 'Employee Name' }}
+        </h3>
+
+
+        <!-- Employee Designation -->
+        <p class="profile-designation">
+            {{ designation || 'Employee Designation' }}
+        </p>
+
+
+        <!-- Employee Details -->
+        <div class="profile-details">
+
+
+            <!-- Employee ID -->
+            <div class="profile-row">
+
+                <strong>Employee ID</strong>
+
+                <span>
+                    {{ employeeId || 'Not Generated' }}
+                </span>
+
+            </div>
+
+
+            <!-- Employee Name -->
+            <div class="profile-row">
+
+                <strong>Employee Name</strong>
+
+                <span>
+                    {{ name || 'Not Provided' }}
+                </span>
+
+            </div>
+
+
+            <!-- Employee Email -->
+            <div class="profile-row">
+
+                <strong>Email Address</strong>
+
+                <span>
+                    {{ EmailAddress || 'Not Provided' }}
+                </span>
+
+            </div>
+
+
+            <!-- Employee Designation -->
+            <div class="profile-row">
+
+                <strong>Designation</strong>
+
+                <span>
+                    {{ designation || 'Not Selected' }}
+                </span>
+
+            </div>
+
+
+            <!-- Employee Department -->
+            <div class="profile-row">
+
+                <strong>Department</strong>
+
+                <span>
+                    {{ department || 'Not Selected' }}
+                </span>
+
+            </div>
+
+
+            <!-- Employee Salary -->
+            <div class="profile-row">
+
+                <strong>Employee Salary</strong>
+
+                <span class="profile-salary">
+                    ₹{{ esalary }}
+                </span>
+
+            </div>
+
+
+            <!-- Employee Status -->
+            <div class="profile-row">
+
+                <strong>Employee Status</strong>
+
+                <!-- Class Binding and Style Binding -->
+                <span
+                    class="profile-status"
+                    [class.status-active]="Employeestatus"
+                    [class.status-inactive]="!Employeestatus"
+                    [style.color]="Employeestatus ? 'green' : 'red'"
+                >
+
+                    {{ Employeestatus ? 'Active' : 'Inactive' }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
