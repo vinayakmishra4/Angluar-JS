@@ -1,200 +1,133 @@
 <div align="center">
 
-# Employee Profile Card
+**ANGULAR DATA BINDING　 /　 🟢 BEGINNER ASSIGNMENT**
 
-**🟢 Beginner Assignment · Angular Data Binding**
+# 🪪 Employee Profile Card
 
-Type a name, adjust a salary, and watch one employee profile update as you go.
+Edit an employee’s details and watch the profile change as you type.
 
-[**View source code ↗**][source] · [Run locally](#run-locally) · [Try the demo](#try-the-demo) · [Test checklist](#test-checklist)
+[**View source code ↗**][source]　 ·　 [Live preview](#live-preview)　 ·　 [Six bindings](#six-bindings)　 ·　 [Practice](#practice)
 
 </div>
 
 ---
 
-## The assignment
+## Live preview
 
-Build an employee editor with a live profile card below it.
-A change in the editor should appear in the preview immediately, without a Submit button.
+Imagine you’re preparing a profile for a new teammate. Enter **Asha Rao**, choose her role and department, then increase her starting salary once. Here’s what her card could look like.
 
-The key question is simple. **How can several parts of a page stay in sync when one value changes?**
+<div align="center">
 
-In this project, the editor and preview share the same component properties.
-For example, one salary change updates the read-only field, the salary summary, and the profile card.
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <br>
+      <strong>Asha Rao</strong><br>
+      Software Developer · Engineering<br>
+      <br>
+      🟢 <strong>Active</strong>　 ·　 EMP-2026-6718
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>EMAIL ADDRESS</sub><br>asha@example.com</td>
+    <td align="center"><sub>SALARY</sub><br><strong>₹25,000</strong></td>
+  </tr>
+</table>
 
-| At a glance | Project details |
+<sub>Sample profile · The app generates an ID when the page opens.</sub>
+
+</div>
+
+### Try three small changes
+
+| Change in the editor | What to watch in the preview |
 | --- | --- |
-| Level | Beginner |
-| Focus | Components and six forms of Angular binding |
-| Tools | Angular, TypeScript, HTML, CSS |
-| Form controls | Template-driven bindings with `FormsModule` |
-| Data storage | In memory for the current page session |
+| ✍️ Shorten **Asha Rao** to **Asha** | The heading and name row change together as you type. |
+| 🏢 Choose **Project Manager** | The job title changes while the department stays the same. |
+| 🔴 Click **Active** | The status changes to **Inactive** and the text turns red. |
 
-## Try the demo
+The editor and preview share the same employee details. Every change appears immediately, without a Submit button or a page refresh.
 
-Start with a fresh page and note the employee ID at the top.
+## Salary controls
 
-1. Enter **Asha Rao** and watch the preview heading change as you type.
-2. Enter **asha@example.com** in the email field.
-3. Choose **Software Developer** and **Engineering**.
-4. Increase the salary once.
-5. Click **Active** to switch the employee to **Inactive**.
+<div align="center">
 
-### Example profile
+| Minimum | Starting salary | Per click | Maximum |
+| :---: | :---: | :---: | :---: |
+| ₹0 | **₹20,000** | ± ₹5,000 | ₹2,00,000 |
 
-| Field | What the preview shows |
-| --- | --- |
-| Employee ID | EMP-2026-6718 (example) |
-| Name | Asha Rao |
-| Email | asha@example.com |
-| Designation | Software Developer |
-| Department | Engineering |
-| Salary | ₹25000 |
-| Status | 🔴 Inactive |
+</div>
 
-Now select **Generate New ID**, then **Reset**.
-Compare the ID with the one you noted when the page opened.
+The salary field is read-only. Each click updates the field, the salary summary, and the profile card together.
+
+- At **₹0**, the decrease button becomes unavailable.
+- At **₹2,00,000**, the increase button becomes unavailable.
 
 > [!TIP]
-> Reset brings back the first ID from this session. Reloading the page starts a new session and generates an ID again.
+> Starting at ₹20,000, click decrease four times. The card should show a salary of zero, even though an empty name displays **Not Provided**. Zero is a valid salary in this exercise.
 
-## Run locally
+## Reset and refresh
 
-Use the complete Angular workspace with Node.js and npm installed.
-Choose a Node.js version compatible with the Angular version in the workspace.
-
-1. Open the [project on GitHub][project] and download or clone the repository.
-2. Find the Employee Profile Card assignment.
-3. Open a terminal in the Angular workspace containing `angular.json` and `package.json`.
-4. Install the dependencies and start the development server.
-
-```bash
-npm install
-npx ng serve --open
-```
-
-The browser should open the development address printed in the terminal.
-Use **Ctrl+C** to stop the server.
-
-> [!IMPORTANT]
-> The [source folder][source] contains the application code. Running the commands requires the surrounding Angular workspace.
-
-## Six bindings in one card
-
-| Binding | Example from the template | What it does |
+| Action | Employee ID | Other details |
 | --- | --- | --- |
-| Interpolation | `{{ employeeSalary }}` | Prints the current salary in the preview. |
-| Property | `[value]="employeeId"` | Keeps the read-only ID field in sync. |
-| Event | `(click)="increaseSalary()"` | Calls a method when the user clicks. |
-| Two-way | `[(ngModel)]="employeeName"` | Keeps the text input and component property in sync. |
-| Class | `[class.active]="isEmployeeActive"` | Applies the active class to the status button. |
-| Style | `[style.color]="isEmployeeActive ? 'green' : 'red'"` | Changes the preview status text color. |
+| **Generate New ID** | Generates a random ID | Keeps your edits |
+| **Reset** | Restores the first ID from this session | Clears the editable fields and restores ₹20,000 and Active status |
+| **Refresh the page** | Generates an ID on startup | Starts a fresh profile |
 
-### Follow one change
+The app keeps changes in memory for the current page session. Each ID combines the current year with four random digits, so an ID can repeat.
 
-This shortened example connects a text input to the preview heading.
-Both elements refer to `employeeName`.
+## Six bindings
 
-```html
-<input id="name" type="text" [(ngModel)]="employeeName" />
-<h3>{{ employeeName || "Employee Name" }}</h3>
-```
+Follow one interaction at a time to see how Angular connects the editor to the card.
 
-- Typing changes the value of `employeeName`.
-- The heading displays that value immediately.
-- Clearing the input restores the heading **Employee Name**.
-- Resetting the component clears the input through the same binding.
+| Binding | Where to look | What it does |
+| --- | --- | --- |
+| **Interpolation** | Profile heading | Displays the employee’s name. |
+| **Property** | Salary buttons | Disables a button when the salary reaches its limit. |
+| **Event** | Generate New ID | Responds to a click by generating an ID. |
+| **Two-way** | Name input | Typing updates the profile, and resetting clears the input. |
+| **Class** | Status button | Switches the button’s appearance between Active and Inactive. |
+| **Style** | Status in the preview | Changes the text color to green or red. |
 
-The read-only salary works differently. Only the buttons change its value, so the input uses property binding.
-
-## Employee rules
-
-### Salary limits
-
-| Setting | Value |
-| --- | ---: |
-| Starting salary | ₹20,000 |
-| Increase or decrease per click | ₹5,000 |
-| Minimum | ₹0 |
-| Maximum | ₹2,00,000 |
-
-The template disables the relevant button at each limit.
-The component also enforces both limits inside the salary methods.
-
-| Starting value | Action | Result | Disabled control |
-| ---: | --- | ---: | --- |
-| ₹5,000 | Decrease once | ₹0 | Decrease |
-| ₹20,000 | Increase once | ₹25,000 | Neither |
-| ₹1,95,000 | Increase once | ₹2,00,000 | Increase |
-
-### Employee ID
-
-The component generates an ID when the page opens.
-Each ID combines the prefix `EMP`, the current year, and four random digits.
-
-The number can repeat. This format is suitable for a practice profile where no employee records are saved.
-
-### Status and reset
-
-The button and preview both read `isEmployeeActive`.
-The text identifies the status even when the reader cannot distinguish the colors.
-
-| Action | Expected result |
-| --- | --- |
-| Click **Active** | The status changes to 🔴 Inactive. |
-| Click **Inactive** | The status returns to 🟢 Active. |
-| Click **Reset** | The original ID, ₹20,000 salary, and Active status return. |
-
-Reset also clears the name, email, designation, and department.
-The preview shows **Not Provided** for empty text fields and **Not Selected** for empty dropdowns.
-
-## Source guide
-
-Start in the [source folder][source]. The paths below are relative to `src/`.
-
-| File or directory | What to look for |
-| --- | --- |
-| `main.ts` | Application startup |
-| `app/app.module.ts` | Component declarations and the import of `FormsModule` |
-| `app/app.component.html` | Page layout and child components |
-| `app/header/` | Application title |
-| `app/main-content/main-content.component.ts` | Profile values, salary limits, ID generation, and reset |
-| `app/main-content/main-content.component.html` | Inputs, events, dropdowns, and the live preview |
-| `app/main-content/main-content.component.css` | Input layout, buttons, and responsive rules |
-| `app/footer/` | Footer title and year |
-| `styles.css` | Page-wide styles |
+## Practice
 
 <details>
-<summary><strong>Explore the component methods</strong></summary>
+<summary><strong>01　✍️　Check the live preview</strong></summary>
 
-| Method | Responsibility |
-| --- | --- |
-| `ngOnInit()` | Generates and remembers the first ID. |
-| `generateEmployeeId()` | Assigns a random employee ID. |
-| `increaseSalary()` | Adds one step up to the maximum. |
-| `decreaseSalary()` | Removes one step down to zero. |
-| `toggleEmployeeStatus()` | Reverses the active flag. |
-| `resetEmployeeDetails()` | Restores the initial profile. |
+- [ ] Enter a name and check both the heading and the name row.
+- [ ] Enter an email address, then clear it. Look for **Not Provided**.
+- [ ] Choose a designation and department. Change one and verify the other stays the same.
 
 </details>
 
-## Test checklist
+<details>
+<summary><strong>02　💰　Test both salary limits</strong></summary>
 
-Use a fresh page for each salary test so the starting amount is ₹20,000.
+- [ ] Reset the profile and confirm the salary starts at ₹20,000.
+- [ ] Decrease four times. Check that the decrease button is disabled at ₹0.
+- [ ] Reset again and increase 36 times. Check that the increase button is disabled at ₹2,00,000.
 
-- [ ] Confirm the editor and preview show the same employee ID.
-- [ ] Type a name and check both the heading and the detail row.
-- [ ] Clear the name and check that the fallback text returns.
-- [ ] Change both dropdowns and check their preview values.
-- [ ] Decrease four times and confirm the button disables at zero.
-- [ ] Increase 36 times and confirm the button disables at ₹2,00,000.
-- [ ] Toggle the status twice and check the label and color each time.
-- [ ] Generate another ID, edit the profile, and reset it.
-- [ ] Confirm the first ID returns and all editable fields clear.
+</details>
+
+<details>
+<summary><strong>03　🔄　Check what Reset remembers</strong></summary>
+
+- [ ] Note the first employee ID, then select **Generate New ID**.
+- [ ] Enter a name, choose a department, and switch the status to Inactive.
+- [ ] Select **Reset**. Confirm the first ID returns and the status changes to Active.
+- [ ] Check that the department shows **Not Selected** and the name row shows **Not Provided**.
+
+</details>
 
 ---
 
-**Angular Data Binding** · Beginner Assignment · [Browse the Employee Profile Card source][source]
+<div align="center">
+
+**Employee Profile Card**　 ·　 Angular Components & Data Binding
+
+[Explore the source on GitHub ↗][source]　 ·　 [Back to the preview ↑](#live-preview)
+
+</div>
 
 [source]: https://github.com/vinayakmishra4/Angluar-JS/tree/main/Assigment/Databinding-Assigment/Beginner-Employee-Profile-Card/src
-[project]: https://github.com/vinayakmishra4/Angluar-JS
