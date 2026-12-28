@@ -5,6 +5,72 @@ import { Component } from '@angular/core';
   templateUrl: './product-details.component.html',
   styleUrls: ['./product-details.component.css']
 })
-export class ProductDetailsComponent {
+export class ProductDetailsComponent
+{
+    // Rating number
+    Rating:number=5;
+    OringlStock:number=1;
 
+    //product details
+    product=
+    {
+
+      // Product ID
+      ProductID:'	PROD101',
+      // Product Name
+      ProductName:'boAt Rockerz Plus 550',
+      //Brand
+      Brand:'boAt',
+      //Category
+      Category:'Electronics',
+      //Original Price
+      OriginalPrice:5990,
+      //Discount
+      Discount:54,
+      //Stock
+      Stock:10,
+      //ProductRating
+      ProductRating:4.5,
+      //WhislistStatus
+      WishlistStatus:'Not Added'
+      
+    }
+
+    //Image colour
+    productimage=
+    {
+
+      //Black
+      BlackPsyche:'https://www.boat-lifestyle.com/cdn/shop/files/Artboard2_2f1c3080-19b9-4db1-89c7-14c3da3919e3_700x.png?v=1755688075',
+      // Green
+      GreenMilitia:'https://www.boat-lifestyle.com/cdn/shop/files/Artboard_2_07fcce5a-decc-4950-80ef-a0327a4c0c33_700x.png?v=1755688410',
+      //White
+      WhitePrism:'https://www.boat-lifestyle.com/cdn/shop/files/Artboard_2_42a13559-95ab-481c-bb9c-65df2f66df36_700x.png?v=1755688361',
+      //Blue
+      BluePsyche:'https://www.boat-lifestyle.com/cdn/shop/files/Artboard_2_87e67095-f0c0-4209-80ef-c0ecae7f28b5_700x.png?v=1755688361'
+
+    }
+
+    //Discounted price
+    getDiscountredprice()
+    {
+
+      return Math.round
+      (
+        (this.product.OriginalPrice)-((this.product.OriginalPrice*this.product.Discount)/100)
+      )
+
+    }
+
+    // Increase prodcut Quntatiy
+    productincrease()
+    {
+      this.OringlStock++;
+    }
+    
+    // Increase prodcut Quntatiy
+    productdecrease()
+    {
+      this.OringlStock--;
+    }
 }

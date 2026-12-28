@@ -1,1 +1,51 @@
-<p>product-details works!</p>
+<div class="container">
+  <section class="productdetails">
+    
+    <img [src]="productimage.BlackPsyche">
+
+    <div class="product-info">
+      <p class="brand">{{product.Brand}}</p>
+      <h2>{{product.ProductName}}</h2>
+
+      <div class="rating-row">
+        <span class="rating">{{product.ProductRating}} &#9733;</span>
+        <span>{{Rating}} Customer Ratings</span>
+      </div>
+
+      <div class="price-row">
+        <strong class="discounted-price">&#8377;{{getDiscountredprice()}}</strong>
+        <span class="original-price">&#8377;{{product.OriginalPrice}}</span>
+        <span class="discount">{{product.Discount}} % off</span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail">
+          <label>Product ID</label>
+          <p>{{product.ProductID}}</p>
+        </div>
+        <div class="detail">
+          <label>Category</label>
+          <p>{{product.Category}}</p>
+        </div>
+        <div class="detail">
+          <label>Brand</label>
+          <p>{{product.Brand}}</p>
+        </div>
+        <div class="detail">
+          <label>Wishlist</label>
+          <p>{{product.WishlistStatus}}</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        
+        <button type="button" class="increse" (click)="productincrease()" [disabled]="  product.Stock <= OringlStock ">+ 1</button>
+        <input type="number" class="qunatity" [(ngModel)]="OringlStock" readonly>
+        <button type="button" class="increse"(click)="productdecrease()" [disabled]="OringlStock <= 1">- 1</button>
+
+        <button type="button" class="wishlist-button">Add to Wishlist</button>
+        <button type="button" class="cart-button">Add to Cart</button>
+    </div>
+    </div>
+  </section>
+</div>
