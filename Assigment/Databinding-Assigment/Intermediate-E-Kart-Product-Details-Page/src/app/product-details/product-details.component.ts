@@ -135,6 +135,51 @@ export class ProductDetailsComponent
       return this.getDiscountredprice() > 3000 ? 100 : 0;
     }
 
+    getCouponDiscount(): number
+    {
+      if (!this.selectedCoupon)
+      {
+        return 0;
+      }
+
+      const coupon = this.Coupondetails[
+        this.selectedCoupon as keyof typeof this.Coupondetails
+      ];
+
+      return coupon.discount;
+    }
+
+    getSubtotal(): number
+    {
+      return this.OringlStock * this.getDiscountredprice();
+    }
+
+    getFinalPayableAmount(): number
+    {
+      return this.getSubtotal() + this.discountdevilery() - this.getCouponDiscount();
+    }
+
+    getTotalSavings(): number
+    {
+      const productSavings = this.OringlStock * this.getProductDiscout();
+      const standardDelivery = this.getDiscountredprice() > 3000 ? 100 : 0;
+      let deliverySavings = 0;
+
+      if (this.selectedCoupon)
+      {
+        const coupon = this.Coupondetails[
+          this.selectedCoupon as keyof typeof this.Coupondetails
+        ];
+
+        if (coupon.freeDelivery)
+        {
+          deliverySavings = standardDelivery;
+        }
+      }
+
+      return productSavings + this.getCouponDiscount() + deliverySavings;
+    }
+
     // Toggle employee status
     toggleEmployeeStatus(): void
     {

@@ -330,6 +330,63 @@
   border-color: #1d65c9;
 }
 
+.price-summary {
+  display: grid;
+  gap: 0;
+  margin-top: 14px;
+  overflow: hidden;
+  border: 1px solid #e8ecf1;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(31, 41, 55, 0.05);
+}
+
+.price-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #edf0f4;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.price-row-item strong {
+  color: #172033;
+  font-size: 15px;
+}
+
+.price-row-item .savings-value,
+.price-row-item .free-delivery {
+  color: #388e3c;
+}
+
+.price-row-item.final-amount {
+  min-height: 58px;
+  background: #f8fafc;
+  color: #172033;
+  font-weight: 800;
+}
+
+.price-row-item.final-amount strong {
+  color: #2874f0;
+  font-size: 20px;
+}
+
+.price-row-item.total-savings {
+  border-bottom: 0;
+  background: #edf5ff;
+  color: #185ab8;
+  font-weight: 800;
+}
+
+.price-row-item.total-savings strong {
+  color: #388e3c;
+  font-size: 18px;
+}
+
 @media (max-width: 800px) {
   .container {
     width: min(100% - 24px, 1120px);
@@ -382,5 +439,14 @@
   .custom,
   .Coupon {
     margin-top: 10px;
+  }
+
+  .price-row-item {
+    min-height: 44px;
+    padding: 9px 12px;
+  }
+
+  .price-row-item.final-amount strong {
+    font-size: 18px;
   }
 }

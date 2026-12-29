@@ -114,19 +114,38 @@
     </div>
   </section>
   
-  <section class="price">
-      
-      <label>Orginal Price</label>
-      <p>{{OringlStock*product.OriginalPrice}}</p>
-      
-      <label>Product Discount </label>
-      <p> - {{OringlStock*(getProductDiscout())}}</p>
-
-      <label> Sub Total </label>
-      <p> {{OringlStock*(getDiscountredprice())}} </p>
-
-      <>
-    </section>
+  <section class="price-summary">
+    <div class="price-row-item">
+      <span>Original Price</span>
+      <strong>&#8377;{{ OringlStock * product.OriginalPrice }}</strong>
+    </div>
+    <div class="price-row-item">
+      <span>Product Discount</span>
+      <strong class="savings-value">- &#8377;{{ OringlStock * getProductDiscout() }}</strong>
+    </div>
+    <div class="price-row-item">
+      <span>Subtotal</span>
+      <strong>&#8377;{{ getSubtotal() }}</strong>
+    </div>
+    <div class="price-row-item">
+      <span>Coupon Discount</span>
+      <strong class="savings-value">- &#8377;{{ getCouponDiscount() }}</strong>
+    </div>
+    <div class="price-row-item">
+      <span>Delivery Charges</span>
+      <strong [class.free-delivery]="discountdevilery() === 0">
+        {{ discountdevilery() === 0 ? 'FREE' : '₹' + discountdevilery() }}
+      </strong>
+    </div>
+    <div class="price-row-item final-amount">
+      <span>Final Payable Amount</span>
+      <strong>&#8377;{{ getFinalPayableAmount() }}</strong>
+    </div>
+    <div class="price-row-item total-savings">
+      <span>Total Savings</span>
+      <strong>&#8377;{{ getTotalSavings() }}</strong>
+    </div>
+  </section>
 
   <section class="custom">
     <div class="actions">
