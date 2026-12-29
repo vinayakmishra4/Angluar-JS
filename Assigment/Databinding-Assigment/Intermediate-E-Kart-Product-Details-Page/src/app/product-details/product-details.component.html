@@ -1,146 +1,346 @@
 <div class="container">
+  <div class="page-toolbar">
+    <button
+      type="button"
+      class="theme-toggle"
+      (click)="isDarkMode = !isDarkMode"
+      [attr.aria-pressed]="isDarkMode"
+      [attr.aria-label]="
+        isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'
+      "
+    >
+      {{ isDarkMode ? "☀️ Light mode" : "🌙 Dark mode" }}
+    </button>
+  </div>
+
   <section class="productdetails">
-    <img [src]="productimage.BlackPsyche" />
+    <img
+      [src]="productImages[selectedColor]"
+      [alt]="product.productName + ' in ' + selectedColorLabel"
+    />
 
     <div class="product-info">
-      <p class="brand">{{ product.Brand }}</p>
-      <h2>{{ product.ProductName }}</h2>
+      <p class="brand">{{ product.brand }}</p>
+      <h2>{{ product.productName }}</h2>
 
       <div class="rating-row">
-        <span class="rating">{{ product.ProductRating }} &#9733;</span>
-        <span>{{ Rating }} Customer Ratings</span>
+        <span class="rating">{{ product.productRating }} &#9733;</span>
+        <span>{{ rating }} Customer Ratings</span>
       </div>
 
       <div class="price-row">
-        <strong class="discounted-price"
-          >&#8377;{{ getDiscountredprice() }}</strong
+        <strong class="discounted-price">
+          &#8377;{{ getDiscountedPrice() }}
+        </strong>
+
+        <span class="original-price">
+          &#8377;{{ product.originalPrice }}
+        </span>
+
+        <span class="discount">{{ product.discount }} % off</span>
+      </div>
+
+      <div class="color-picker">
+        <span class="section-label">Color: {{ selectedColorLabel }}</span>
+
+        <div
+          class="color-options"
+          role="group"
+          aria-label="Choose product color"
         >
-        <span class="original-price">&#8377;{{ product.OriginalPrice }}</span>
-        <span class="discount">{{ product.Discount }} % off</span>
+          <button
+            type="button"
+            class="color-swatch"
+            [style.backgroundColor]="colorOptions[0].value"
+            [class.selected]="selectedColor === colorOptions[0].key"
+            [attr.aria-label]="colorOptions[0].label"
+            [attr.aria-pressed]="selectedColor === colorOptions[0].key"
+            (click)="selectedColor = colorOptions[0].key"
+          ></button>
+
+          <button
+            type="button"
+            class="color-swatch"
+            [style.backgroundColor]="colorOptions[1].value"
+            [class.selected]="selectedColor === colorOptions[1].key"
+            [attr.aria-label]="colorOptions[1].label"
+            [attr.aria-pressed]="selectedColor === colorOptions[1].key"
+            (click)="selectedColor = colorOptions[1].key"
+          ></button>
+
+          <button
+            type="button"
+            class="color-swatch"
+            [style.backgroundColor]="colorOptions[2].value"
+            [class.selected]="selectedColor === colorOptions[2].key"
+            [attr.aria-label]="colorOptions[2].label"
+            [attr.aria-pressed]="selectedColor === colorOptions[2].key"
+            (click)="selectedColor = colorOptions[2].key"
+          ></button>
+
+          <button
+            type="button"
+            class="color-swatch"
+            [style.backgroundColor]="colorOptions[3].value"
+            [class.selected]="selectedColor === colorOptions[3].key"
+            [attr.aria-label]="colorOptions[3].label"
+            [attr.aria-pressed]="selectedColor === colorOptions[3].key"
+            (click)="selectedColor = colorOptions[3].key"
+          ></button>
+        </div>
+      </div>
+
+      <div class="description">
+        <h3>Product description</h3>
+        <p>{{ description }}</p>
+        <span class="character-count">
+          {{ description.length }} characters
+        </span>
       </div>
 
       <div class="details-grid">
         <div class="detail">
           <label>Product ID</label>
-          <p>{{ product.ProductID }}</p>
+          <p>{{ product.productId }}</p>
         </div>
+
         <div class="detail">
           <label>Category</label>
-          <p>{{ product.Category }}</p>
+          <p>{{ product.category }}</p>
         </div>
+
         <div class="detail">
           <label>Brand</label>
-          <p>{{ product.Brand }}</p>
+          <p>{{ product.brand }}</p>
         </div>
+
         <div class="detail">
           <label>Wishlist</label>
           <p
             class="wishlist-status"
-            [class.wishlist-added-status]="product.WishlistStatus === 'Added'"
-            [class.wishlist-neutral-status]="product.WishlistStatus === 'Not Added'"
+            [class.wishlist-added-status]="
+              product.wishlistStatus === 'Added'
+            "
+            [class.wishlist-neutral-status]="
+              product.wishlistStatus === 'Not Added'
+            "
           >
-            {{ product.WishlistStatus === 'Added' ? '❤️ Added' : '🤍 Not Added' }}
+            {{
+              product.wishlistStatus === "Added"
+                ? "❤️ Added"
+                : "🤍 Not Added"
+            }}
           </p>
         </div>
       </div>
     </div>
   </section>
+
+  <p
+    class="stock-warning"
+    [hidden]="product.stock > lowStockThreshold"
+    role="status"
+  >
+    Only {{ product.stock }} left in stock — order soon!
+  </p>
+
   <section class="quntatiy">
+    <label for="quantity">Quantity (1–{{ product.stock }})</label>
+
     <div class="actions">
       <button
         type="button"
         class="increse"
-        (click)="productincrease()"
-        [disabled]="product.Stock <= OringlStock"
+        aria-label="Decrease quantity"
+        (click)="changeQuantity(-1)"
+        [disabled]="!isQuantityValid || quantity <= 1"
       >
-        + 1
+        −
       </button>
+
       <input
-        type="number"
+        id="quantity"
+        type="text"
+        inputmode="numeric"
         class="qunatity"
-        [(ngModel)]="OringlStock"
-        readonly
+        [(ngModel)]="quantityInput"
+        aria-describedby="quantity-error"
+        [attr.aria-invalid]="!isQuantityValid"
       />
+
       <button
         type="button"
         class="increse"
-        (click)="productdecrease()"
-        [disabled]="OringlStock <= 1"
+        aria-label="Increase quantity"
+        (click)="changeQuantity(1)"
+        [disabled]="!isQuantityValid || quantity >= product.stock"
       >
-        - 1
+        +
       </button>
     </div>
+
+    <p id="quantity-error" role="status">{{ quantityError }}</p>
+  </section>
+
+  <section
+    class="delivery-progress"
+    [hidden]="!isQuantityValid"
+    aria-label="Free delivery progress"
+  >
+    <div class="progress-heading">
+      <strong>
+        {{
+          getAmountToFreeDelivery() === 0
+            ? "You qualify for free delivery!"
+            : "You’re close to free delivery"
+        }}
+      </strong>
+
+      <span [hidden]="getAmountToFreeDelivery() <= 0">
+        Add &#8377;{{ getAmountToFreeDelivery() }} more
+      </span>
+    </div>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      [attr.aria-valuenow]="getDeliveryProgress()"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-label="Free delivery progress"
+    >
+      <div
+        class="progress-fill"
+        [style.width.%]="getDeliveryProgress()"
+      ></div>
+    </div>
+
+    <span class="progress-caption">
+      Free delivery on orders of &#8377;{{ freeDeliveryThreshold }} or more
+    </span>
   </section>
 
   <section class="Coupon">
     <label>Apply Coupon</label>
-    <div class="coupon-options" >
+
+    <div class="coupon-options">
+      <p class="coupon-error" role="alert">{{ couponError }}</p>
+
       <label for="save100">
-        <input type="checkbox" id="save100"
+        <input
+          type="checkbox"
+          id="save100"
           [checked]="selectedCoupon === 'SAVE100'"
-          (change)="applyCoupon('SAVE100', $event)">
-        SAVE100 - &#8377;{{ Coupondetails.SAVE100.discount }} off + Free Delivery
+          (change)="applyCoupon('SAVE100', $event)"
+        />
+        SAVE100 - &#8377;{{ couponDetails.SAVE100.discount }} off + Free
+        Delivery
       </label>
+
       <label for="save200">
-        <input type="checkbox" id="save200"
+        <input
+          type="checkbox"
+          id="save200"
           [checked]="selectedCoupon === 'SAVE200'"
-          (change)="applyCoupon('SAVE200', $event)">
-        SAVE200 - &#8377;{{ Coupondetails.SAVE200.discount }} off + Free Delivery
+          (change)="applyCoupon('SAVE200', $event)"
+        />
+        SAVE200 - &#8377;{{ couponDetails.SAVE200.discount }} off + Free
+        Delivery
       </label>
+
       <label for="freedel">
-        <input type="checkbox" id="freedel"
+        <input
+          type="checkbox"
+          id="freedel"
           [checked]="selectedCoupon === 'FREEDEL'"
-          (change)="applyCoupon('FREEDEL', $event)">
+          (change)="applyCoupon('FREEDEL', $event)"
+        />
         FREEDEL - Free delivery
       </label>
 
-      <button type="button" class="remove-coupon" (click)="removecoupon()">Remove Coupon</button>
-    
-    </div>
-  </section>
-
-  <section class="custom">
-    <div class="actions">
       <button
         type="button"
-        class="wishlist-button"
-        [class.wishlist-added]="product.WishlistStatus === 'Added'"
-        (click)="toggleEmployeeStatus()"
+        class="remove-coupon"
+        (click)="removeCoupon()"
       >
-        {{ product.WishlistStatus === 'Added'
-          ? '❤️ Remove from Wishlist'
-          : '🤍 Add to Wishlist' }}
+        Remove Coupon
       </button>
     </div>
   </section>
-  
-  <section class="price-summary">
+
+  <section class="add-ons" aria-labelledby="addons-title">
+    <h3 id="addons-title">Make it yours</h3>
+
+    <label class="addon-option">
+      <input type="checkbox" [(ngModel)]="extendedWarranty" />
+      <span>Extended warranty</span>
+      <strong>+ &#8377;{{ warrantyPrice }}</strong>
+    </label>
+
+    <label class="addon-option">
+      <input type="checkbox" [(ngModel)]="giftWrapping" />
+      <span>Gift wrapping</span>
+      <strong>+ &#8377;{{ giftWrappingPrice }}</strong>
+    </label>
+  </section>
+
+  <section class="price-summary" [hidden]="!isQuantityValid">
     <div class="price-row-item">
       <span>Original Price</span>
-      <strong>&#8377;{{ OringlStock * product.OriginalPrice }}</strong>
+      <strong>
+        &#8377;{{ quantity * product.originalPrice }}
+      </strong>
     </div>
+
     <div class="price-row-item">
       <span>Product Discount</span>
-      <strong class="savings-value">- &#8377;{{ OringlStock * getProductDiscout() }}</strong>
+      <strong class="savings-value">
+        - &#8377;{{ quantity * getProductDiscount() }}
+      </strong>
     </div>
+
     <div class="price-row-item">
       <span>Subtotal</span>
       <strong>&#8377;{{ getSubtotal() }}</strong>
     </div>
+
     <div class="price-row-item">
       <span>Coupon Discount</span>
-      <strong class="savings-value">- &#8377;{{ getCouponDiscount() }}</strong>
-    </div>
-    <div class="price-row-item">
-      <span>Delivery Charges</span>
-      <strong [class.free-delivery]="discountdevilery() === 0">
-        {{ discountdevilery() === 0 ? 'FREE' : '₹' + discountdevilery() }}
+      <strong class="savings-value">
+        - &#8377;{{ getCouponDiscount() }}
       </strong>
     </div>
+
+    <div class="price-row-item">
+      <span>Extended Warranty</span>
+      <strong>
+        + &#8377;{{ extendedWarranty ? warrantyPrice : 0 }}
+      </strong>
+    </div>
+
+    <div class="price-row-item">
+      <span>Gift Wrapping</span>
+      <strong>
+        + &#8377;{{ giftWrapping ? giftWrappingPrice : 0 }}
+      </strong>
+    </div>
+
+    <div class="price-row-item">
+      <span>Delivery Charges</span>
+      <strong [class.free-delivery]="getDeliveryCharge() === 0">
+        {{
+          getDeliveryCharge() === 0
+            ? "FREE"
+            : "₹" + getDeliveryCharge()
+        }}
+      </strong>
+    </div>
+
     <div class="price-row-item final-amount">
       <span>Final Payable Amount</span>
       <strong>&#8377;{{ getFinalPayableAmount() }}</strong>
     </div>
+
     <div class="price-row-item total-savings">
       <span>Total Savings</span>
       <strong>&#8377;{{ getTotalSavings() }}</strong>
@@ -148,9 +348,86 @@
   </section>
 
   <section class="custom">
+    <button
+      type="button"
+      class="wishlist-button"
+      [class.wishlist-added]="product.wishlistStatus === 'Added'"
+      (click)="toggleWishlist()"
+    >
+      {{
+        product.wishlistStatus === "Added"
+          ? "❤️ Remove from Wishlist"
+          : "🤍 Add to Wishlist"
+      }}
+    </button>
+
     <div class="actions">
-      <button type="button" class="cart-button">Add to Cart</button>
+      <button
+        type="button"
+        class="cart-button"
+        [disabled]="!canAddToCart"
+        (click)="onSubmit()"
+      >
+        {{ isAlreadyInCart ? "Added to Cart" : "Add to Cart" }}
+      </button>
+    </div>
+
+    <div class="action">
+      <button
+        type="button"
+        class="reset-button"
+        (click)="resetProductDetails()"
+      >
+        Reset Button
+      </button>
     </div>
   </section>
 
+  <section
+    class="cartsection"
+    [hidden]="!cartItem || !isAlreadyInCart"
+    role="status"
+    aria-live="polite"
+  >
+    <h3>✅ Product added to cart successfully!</h3>
+
+    <p>
+      <span>Product</span>
+      <strong>{{ cartItem?.productName }}</strong>
+    </p>
+
+    <p>
+      <span>Color</span>
+      <strong>{{ cartItem?.color }}</strong>
+    </p>
+
+    <p>
+      <span>Quantity</span>
+      <strong>{{ cartItem?.quantity }}</strong>
+    </p>
+
+    <p>
+      <span>Extended warranty</span>
+      <strong>
+        {{ cartItem?.extendedWarranty ? "Added" : "Not added" }}
+      </strong>
+    </p>
+
+    <p>
+      <span>Gift wrapping</span>
+      <strong>
+        {{ cartItem?.giftWrapping ? "Added" : "Not added" }}
+      </strong>
+    </p>
+
+    <p>
+      <span>Applied Coupon</span>
+      <strong>{{ cartItem?.coupon }}</strong>
+    </p>
+
+    <p class="cart-final-amount">
+      <span>Final Amount</span>
+      <strong>&#8377;{{ cartItem?.finalAmount }}</strong>
+    </p>
+  </section>
 </div>

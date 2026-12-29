@@ -1,190 +1,326 @@
-import { Component } from '@angular/core';
+import { Component, HostBinding } from '@angular/core';
+
+type ProductColor =
+  | 'BlackPsyche'
+  | 'GreenMilitia'
+  | 'WhitePrism'
+  | 'BluePsyche';
+
+type CouponCode = 'SAVE100' | 'SAVE200' | 'FREEDEL';
 
 @Component({
   selector: 'app-product-details',
   templateUrl: './product-details.component.html',
-  styleUrls: ['./product-details.component.css']
+  styleUrls: ['./product-details.component.css'],
 })
-export class ProductDetailsComponent
-{
-    // Rating number
-    Rating:number=5;
-    OringlStock:number=1;
-    selectedCoupon:string='';
+export class ProductDetailsComponent {
+  @HostBinding('class.dark-mode')
+  get darkModeClass(): boolean {
+    return this.isDarkMode;
+  }
 
-    //product details
-    product=
-    {
+  rating = 5;
+  quantityInput = '1';
 
-      // Product ID
-      ProductID:'	PROD101',
-      // Product Name
-      ProductName:'boAt Rockerz Plus 550',
-      //Brand
-      Brand:'boAt',
-      //Category
-      Category:'Electronics',
-      //Original Price
-      OriginalPrice:5990,
-      //Discount
-      Discount:54,
-      //Stock
-      Stock:10,
-      //ProductRating
-      ProductRating:4.5,
-      //WhislistStatus
-      WishlistStatus:'Not Added'
-      
+  selectedCoupon: CouponCode | '' = '';
+  selectedColor: ProductColor = 'BlackPsyche';
+
+  extendedWarranty = false;
+  giftWrapping = false;
+  isDarkMode = false;
+
+  readonly warrantyPrice = 499;
+  readonly giftWrappingPrice = 99;
+  readonly freeDeliveryThreshold = 3000;
+  readonly lowStockThreshold = 10;
+
+  couponError = '';
+
+  description =
+    'Enjoy rich, immersive sound and all-day comfort with the boAt Rockerz Plus 550 wireless headphones. Designed for music, calls, and everyday listening.';
+
+  product = {
+    productId: 'PROD101',
+    productName: 'boAt Rockerz Plus 550',
+    brand: 'boAt',
+    category: 'Electronics',
+    originalPrice: 5990,
+    discount: 54,
+    stock: 10,
+    productRating: 4.5,
+    wishlistStatus: 'Not Added',
+  };
+
+  readonly couponDetails: Record<
+    CouponCode,
+    { discount: number; freeDelivery: boolean }
+  > = {
+    SAVE100: {
+      discount: 100,
+      freeDelivery: true,
+    },
+    SAVE200: {
+      discount: 200,
+      freeDelivery: true,
+    },
+    FREEDEL: {
+      discount: 0,
+      freeDelivery: true,
+    },
+  };
+
+  colorOptions: {
+    key: ProductColor;
+    label: string;
+    value: string;
+  }[] = [
+    { key: 'BlackPsyche', label: 'Black', value: '#222222' },
+    { key: 'GreenMilitia', label: 'Green', value: '#526b4a' },
+    { key: 'WhitePrism', label: 'White', value: '#eeeeee' },
+    { key: 'BluePsyche', label: 'Blue', value: '#315f91' },
+  ];
+
+  readonly productImages: Record<ProductColor, string> = {
+    BlackPsyche:
+      'https://www.boat-lifestyle.com/cdn/shop/files/Artboard2_2f1c3080-19b9-4db1-89c7-14c3da3919e3_700x.png?v=1755688075',
+    GreenMilitia:
+      'https://www.boat-lifestyle.com/cdn/shop/files/Artboard_2_07fcce5a-decc-4950-80ef-a0327a4c0c33_700x.png?v=1755688410',
+    WhitePrism:
+      'https://www.boat-lifestyle.com/cdn/shop/files/Artboard_2_42a13559-95ab-481c-bb9c-65df2f66df36_700x.png?v=1755688361',
+    BluePsyche:
+      'https://www.boat-lifestyle.com/cdn/shop/files/Artboard_2_87e67095-f0c0-4209-80ef-c0ecae7f28b5_700x.png?v=1755688361',
+  };
+
+  cartItem: {
+    productName: string;
+    quantity: number;
+    coupon: string;
+    finalAmount: number;
+    color: string;
+    extendedWarranty: boolean;
+    giftWrapping: boolean;
+  } | null = null;
+
+  // Quantity validation
+  get quantityError(): string {
+    const value = this.quantityInput.trim();
+
+    if (!value) return 'Enter a quantity.';
+
+    if (!/^[0-9]+$/.test(value)) {
+      return 'Enter a whole number using digits only.';
     }
 
-    // Coupun on buy
-    Coupondetails=
-    {
-      SAVE100:
-      {
-        discount:100,
-        freeDelivery:true
-      },
-      SAVE200:
-      {
-        discount:200,
-        freeDelivery:true
-      },
-      FREEDEL:
-      {
-        discount:0,
-        freeDelivery:true
+    if (Number(value) < 1) {
+      return 'Choose at least 1 item.';
+    }
+
+    if (Number(value) > this.product.stock) {
+      return 'Only ' + this.product.stock + ' available.';
+    }
+
+    return '';
+  }
+
+  get isQuantityValid(): boolean {
+    return this.quantityError === '';
+  }
+
+  get quantity(): number {
+    return this.isQuantityValid ? Number(this.quantityInput) : 0;
+  }
+
+  // Product pricing
+  getDiscountedPrice(): number {
+    return Math.round(
+      this.product.originalPrice -
+        (this.product.originalPrice * this.product.discount) / 100,
+    );
+  }
+
+  getProductDiscount(): number {
+    return Math.round(
+      (this.product.originalPrice * this.product.discount) / 100,
+    );
+  }
+
+  getSubtotal(): number {
+    return this.quantity * this.getDiscountedPrice();
+  }
+
+  // Quantity controls
+  changeQuantity(step: -1 | 1): void {
+    if (!this.isQuantityValid) return;
+
+    const next = this.quantity + step;
+
+    if (next < 1 || next > this.product.stock) return;
+
+    this.quantityInput = String(next);
+  }
+
+  // Coupon handling
+  applyCoupon(coupon: CouponCode, event: Event): void {
+    const checkbox = event.target as HTMLInputElement;
+
+    if (!checkbox.checked) {
+      if (this.selectedCoupon === coupon) {
+        this.removeCoupon();
       }
+      return;
     }
 
-    //Image colour
-    productimage=
-    {
-
-      //Black
-      BlackPsyche:'https://www.boat-lifestyle.com/cdn/shop/files/Artboard2_2f1c3080-19b9-4db1-89c7-14c3da3919e3_700x.png?v=1755688075',
-      // Green
-      GreenMilitia:'https://www.boat-lifestyle.com/cdn/shop/files/Artboard_2_07fcce5a-decc-4950-80ef-a0327a4c0c33_700x.png?v=1755688410',
-      //White
-      WhitePrism:'https://www.boat-lifestyle.com/cdn/shop/files/Artboard_2_42a13559-95ab-481c-bb9c-65df2f66df36_700x.png?v=1755688361',
-      //Blue
-      BluePsyche:'https://www.boat-lifestyle.com/cdn/shop/files/Artboard_2_87e67095-f0c0-4209-80ef-c0ecae7f28b5_700x.png?v=1755688361'
-
-    }
-
-    //Discounted price
-    getDiscountredprice()
-    {
-
-      return Math.round
-      (
-        (this.product.OriginalPrice)-((this.product.OriginalPrice*this.product.Discount)/100)
-      )
-
-    }
-
-    //product Discount
-    getProductDiscout()
-    {
-
-      return Math.round
-      (
-        (this.product.OriginalPrice*this.product.Discount)/100
-      )
-    
-    }
-
-    // Increase prodcut Quntatiy
-    productincrease()
-    {
-      this.OringlStock++;
-    }
-    
-    // Increase prodcut Quntatiy
-    productdecrease()
-    {
-      this.OringlStock--;
-    }
-
-    applyCoupon(coupon:string,event:Event)
-    {
-      const checkbox = event.target as HTMLInputElement;
-
-      this.selectedCoupon = checkbox.checked ? coupon : '';
-    }
-    removecoupon()
-    {
+    if (!this.couponDetails[coupon]) {
       this.selectedCoupon = '';
+      this.couponError = 'Invalid coupon code.';
+      return;
     }
 
-    // Delivery on the Discount
-    discountdevilery() : number
-    {
-      if (this.selectedCoupon)
-      {
-        const coupon = this.Coupondetails[
-          this.selectedCoupon as keyof typeof this.Coupondetails
-        ];
+    this.selectedCoupon = coupon;
+    this.couponError = '';
+  }
 
-        if (coupon.freeDelivery)
-        {
-          return 0;
-        }
-      }
+  removeCoupon(): void {
+    this.selectedCoupon = '';
+    this.couponError = '';
+  }
 
-      return this.getDiscountredprice() > 3000 ? 100 : 0;
-    }
+  getCouponDiscount(): number {
+    if (!this.selectedCoupon) return 0;
 
-    getCouponDiscount(): number
-    {
-      if (!this.selectedCoupon)
-      {
-        return 0;
-      }
+    return this.couponDetails[this.selectedCoupon].discount;
+  }
 
-      const coupon = this.Coupondetails[
-        this.selectedCoupon as keyof typeof this.Coupondetails
-      ];
+  private hasFreeDeliveryCoupon(): boolean {
+    return (
+      this.selectedCoupon !== '' &&
+      this.couponDetails[this.selectedCoupon].freeDelivery
+    );
+  }
 
-      return coupon.discount;
-    }
+  // Delivery calculations
+  getDeliveryCharge(): number {
+    if (!this.isQuantityValid) return 0;
 
-    getSubtotal(): number
-    {
-      return this.OringlStock * this.getDiscountredprice();
-    }
+    if (this.hasFreeDeliveryCoupon()) return 0;
 
-    getFinalPayableAmount(): number
-    {
-      return this.getSubtotal() + this.discountdevilery() - this.getCouponDiscount();
-    }
+    return this.getSubtotal() < this.freeDeliveryThreshold ? 100 : 0;
+  }
 
-    getTotalSavings(): number
-    {
-      const productSavings = this.OringlStock * this.getProductDiscout();
-      const standardDelivery = this.getDiscountredprice() > 3000 ? 100 : 0;
-      let deliverySavings = 0;
+  getDeliveryProgress(): number {
+    if (!this.isQuantityValid) return 0;
 
-      if (this.selectedCoupon)
-      {
-        const coupon = this.Coupondetails[
-          this.selectedCoupon as keyof typeof this.Coupondetails
-        ];
+    if (this.hasFreeDeliveryCoupon()) return 100;
 
-        if (coupon.freeDelivery)
-        {
-          deliverySavings = standardDelivery;
-        }
-      }
+    return Math.min(
+      (this.getSubtotal() / this.freeDeliveryThreshold) * 100,
+      100,
+    );
+  }
 
-      return productSavings + this.getCouponDiscount() + deliverySavings;
-    }
+  getAmountToFreeDelivery(): number {
+    if (!this.isQuantityValid) return 0;
 
-    // Toggle employee status
-    toggleEmployeeStatus(): void
-    {
-      this.product.WishlistStatus =
-        this.product.WishlistStatus === 'Added' ? 'Not Added' : 'Added';
-    }
+    if (this.hasFreeDeliveryCoupon()) return 0;
 
+    return Math.max(this.freeDeliveryThreshold - this.getSubtotal(), 0);
+  }
+
+  // Add-on calculations
+  getAddonTotal(): number {
+    return (
+      (this.extendedWarranty ? this.warrantyPrice : 0) +
+      (this.giftWrapping ? this.giftWrappingPrice : 0)
+    );
+  }
+
+  // Selected color
+  get selectedColorLabel(): string {
+    return (
+      this.colorOptions.find((option) => option.key === this.selectedColor)
+        ?.label ?? 'Black'
+    );
+  }
+
+  // Final amount
+  getFinalPayableAmount(): number {
+    if (!this.isQuantityValid) return 0;
+
+    return (
+      this.getSubtotal() +
+      this.getDeliveryCharge() +
+      this.getAddonTotal() -
+      this.getCouponDiscount()
+    );
+  }
+
+  getTotalSavings(): number {
+    if (!this.isQuantityValid) return 0;
+
+    const productSavings = this.quantity * this.getProductDiscount();
+
+    const standardDelivery =
+      this.getSubtotal() < this.freeDeliveryThreshold ? 100 : 0;
+
+    const deliverySavings = this.hasFreeDeliveryCoupon()
+      ? standardDelivery
+      : 0;
+
+    return (
+      productSavings +
+      this.getCouponDiscount() +
+      deliverySavings
+    );
+  }
+
+  // Wishlist
+  toggleWishlist(): void {
+    this.product.wishlistStatus =
+      this.product.wishlistStatus === 'Added' ? 'Not Added' : 'Added';
+  }
+
+  // Duplicate cart prevention
+  get isAlreadyInCart(): boolean {
+    const item = this.cartItem;
+
+    return (
+      this.isQuantityValid &&
+      item !== null &&
+      item.quantity === this.quantity &&
+      item.color === this.selectedColorLabel &&
+      item.coupon === (this.selectedCoupon || 'None') &&
+      item.extendedWarranty === this.extendedWarranty &&
+      item.giftWrapping === this.giftWrapping
+    );
+  }
+
+  get canAddToCart(): boolean {
+    return this.isQuantityValid && !this.isAlreadyInCart;
+  }
+
+  // Add to cart
+  onSubmit(): void {
+    if (!this.canAddToCart) return;
+
+    this.cartItem = {
+      productName: this.product.productName,
+      quantity: this.quantity,
+      coupon: this.selectedCoupon || 'None',
+      finalAmount: this.getFinalPayableAmount(),
+      color: this.selectedColorLabel,
+      extendedWarranty: this.extendedWarranty,
+      giftWrapping: this.giftWrapping,
+    };
+  }
+
+  // Reset product details
+  resetProductDetails(): void {
+    this.quantityInput = '1';
+    this.removeCoupon();
+    this.product.wishlistStatus = 'Not Added';
+    this.selectedColor = 'BlackPsyche';
+    this.extendedWarranty = false;
+    this.giftWrapping = false;
+    this.cartItem = null;
+  }
 }
