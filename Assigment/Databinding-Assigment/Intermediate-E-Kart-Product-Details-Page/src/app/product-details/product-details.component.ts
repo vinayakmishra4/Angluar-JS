@@ -91,4 +91,8 @@ export class ProductDetailsComponent
 
       this.selectedCoupon = checkbox.checked ? coupon : '';
     }
+    removecoupon()
+    {
+      this.selectedCoupon = '';
+    }
 }
