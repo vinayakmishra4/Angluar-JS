@@ -79,13 +79,13 @@
         <input type="checkbox" id="save100"
           [checked]="selectedCoupon === 'SAVE100'"
           (change)="applyCoupon('SAVE100', $event)">
-        SAVE100 - &#8377;{{ Coupondetails.SAVE100 }} off
+        SAVE100 - &#8377;{{ Coupondetails.SAVE100.discount }} off + Free Delivery
       </label>
       <label for="save200">
         <input type="checkbox" id="save200"
           [checked]="selectedCoupon === 'SAVE200'"
           (change)="applyCoupon('SAVE200', $event)">
-        SAVE200 - &#8377;{{ Coupondetails.SAVE200 }} off
+        SAVE200 - &#8377;{{ Coupondetails.SAVE200.discount }} off + Free Delivery
       </label>
       <label for="freedel">
         <input type="checkbox" id="freedel"
@@ -125,6 +125,7 @@
       <label> Sub Total </label>
       <p> {{OringlStock*(getDiscountredprice())}} </p>
 
+      <>
     </section>
 
   <section class="custom">

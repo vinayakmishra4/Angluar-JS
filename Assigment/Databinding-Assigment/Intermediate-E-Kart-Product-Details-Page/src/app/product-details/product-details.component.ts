@@ -40,11 +40,21 @@ export class ProductDetailsComponent
     // Coupun on buy
     Coupondetails=
     {
-
-      SAVE100:100,
-      SAVE200:200,
-      FREEDEL:0
-
+      SAVE100:
+      {
+        discount:100,
+        freeDelivery:true
+      },
+      SAVE200:
+      {
+        discount:200,
+        freeDelivery:true
+      },
+      FREEDEL:
+      {
+        discount:0,
+        freeDelivery:true
+      }
     }
 
     //Image colour
@@ -110,21 +120,19 @@ export class ProductDetailsComponent
     // Delivery on the Discount
     discountdevilery() : number
     {
+      if (this.selectedCoupon)
+      {
+        const coupon = this.Coupondetails[
+          this.selectedCoupon as keyof typeof this.Coupondetails
+        ];
 
-      if(this.getDiscountredprice()>3000)
-      {
-        return 100;
+        if (coupon.freeDelivery)
+        {
+          return 0;
+        }
       }
-      else if(this.getDiscountredprice()<3000)
-      {
-        return 0;
-      }
-      else if(this.Coupondetails.FREEDEL)
-      {
-        return 0;
-      }
-      return 0;
 
+      return this.getDiscountredprice() > 3000 ? 100 : 0;
     }
 
     // Toggle employee status
