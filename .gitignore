@@ -1,6 +1,23 @@
-Assigment/Compoment-Assigment/Advanced-E-Commerce-Product-Dashboard/
-Assigment/Compoment-Assigment/Beginner-Shopping-Website-Homepage/
-Assigment/Intro to Angluar/Advanced-employee-portal/
-Assigment/Intro to Angluar/Intermediate-angular-learning-dashboard/
-Tranning/2-Tranning-Compoment/
-Tranning/3-Traning-Databinding/
+# Angular dependencies
+node_modules/
+
+# Angular cache
+.angular/
+
+# Build output
+dist/
+out-tsc/
+
+# Testing
+coverage/
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Operating system files
+.DS_Store
+Thumbs.db
