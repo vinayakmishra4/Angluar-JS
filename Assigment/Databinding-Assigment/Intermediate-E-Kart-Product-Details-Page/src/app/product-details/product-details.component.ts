@@ -73,6 +73,17 @@ export class ProductDetailsComponent
 
     }
 
+    //product Discount
+    getProductDiscout()
+    {
+
+      return Math.round
+      (
+        (this.product.OriginalPrice*this.product.Discount)/100
+      )
+    
+    }
+
     // Increase prodcut Quntatiy
     productincrease()
     {
@@ -95,4 +106,32 @@ export class ProductDetailsComponent
     {
       this.selectedCoupon = '';
     }
+
+    // Delivery on the Discount
+    discountdevilery() : number
+    {
+
+      if(this.getDiscountredprice()>3000)
+      {
+        return 100;
+      }
+      else if(this.getDiscountredprice()<3000)
+      {
+        return 0;
+      }
+      else if(this.Coupondetails.FREEDEL)
+      {
+        return 0;
+      }
+      return 0;
+
+    }
+
+    // Toggle employee status
+    toggleEmployeeStatus(): void
+    {
+      this.product.WishlistStatus =
+        this.product.WishlistStatus === 'Added' ? 'Not Added' : 'Added';
+    }
+
 }

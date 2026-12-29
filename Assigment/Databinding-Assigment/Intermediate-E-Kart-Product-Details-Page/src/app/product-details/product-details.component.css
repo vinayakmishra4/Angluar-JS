@@ -277,6 +277,45 @@
 
 .wishlist-button:hover {
   background: #eef5ff;
+  border-color: #185ab8;
+  color: #185ab8;
+}
+
+.wishlist-button.wishlist-added {
+  border-color: #ef4444;
+  background: #fff5f5;
+  color: #dc2626;
+  box-shadow: 0 6px 14px rgba(239, 68, 68, 0.12);
+}
+
+.wishlist-button.wishlist-added:hover {
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.wishlist-added-status {
+  border: 1px solid #fecaca;
+  background: #fff5f5;
+  color: #dc2626;
+}
+
+.wishlist-neutral-status {
+  border: 1px solid #dbe2ea;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.wishlist-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 30px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .cart-button {
