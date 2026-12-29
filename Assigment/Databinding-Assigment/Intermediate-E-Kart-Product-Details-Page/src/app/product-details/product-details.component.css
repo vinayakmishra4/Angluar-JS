@@ -250,6 +250,25 @@
   cursor: pointer;
 }
 
+.remove-coupon {
+  grid-column: 1 / -1;
+  min-height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.remove-coupon:hover {
+  border-color: #ef4444;
+  background: #fff7f7;
+  color: #dc2626;
+}
+
 .wishlist-button {
   border: 1px solid #2874f0;
   background: #ffffff;
