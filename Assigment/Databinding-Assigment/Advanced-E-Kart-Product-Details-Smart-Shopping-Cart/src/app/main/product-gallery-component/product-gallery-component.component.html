@@ -1,1 +1,24 @@
-<p>product-gallery-component works!</p>
+<section class="product-gallery" aria-label="Samsung Galaxy S25 image gallery">
+  <div class="main-image-container">
+    <img
+      class="main-image"
+      [src]="mainImage"
+      alt="Samsung Galaxy S25"
+    >
+  </div>
+
+  <div class="thumbnail-list" aria-label="Product thumbnails">
+    <div class="thumbnail-button">
+      <img [src]="thumbnails[0].src" [alt]="thumbnails[0].alt">
+    </div>
+    <div class="thumbnail-button">
+      <img [src]="thumbnails[1].src" [alt]="thumbnails[1].alt">
+    </div>
+    <div class="thumbnail-button">
+      <img [src]="thumbnails[2].src" [alt]="thumbnails[2].alt">
+    </div>
+    <div class="thumbnail-button">
+      <img [src]="thumbnails[3].src" [alt]="thumbnails[3].alt">
+    </div>
+  </div>
+</section>

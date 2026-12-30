@@ -1,1 +1,11 @@
-<p>product-details-component works!</p>
+<section class="product-details">
+  <h2>{{ products.productName }}</h2>
+
+  <p><strong>Brand:</strong> {{ products.brand }}</p>
+  <p><strong>Price:</strong> {{ products.price }}</p>
+  <p><strong>Original price:</strong> <s>{{ products.originalPrice }}</s></p>
+  <p><strong>Stock:</strong> {{ products.stock }}</p>
+  <p><strong>Rating:</strong> {{ products.rating }} / 5</p>
+  <p><strong>Reviews:</strong> {{ products.reviews | number }}</p>
+  <p><strong>Category:</strong> {{ products.category }}</p>
+</section>
