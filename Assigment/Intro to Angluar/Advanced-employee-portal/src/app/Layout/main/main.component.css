@@ -1,0 +1,133 @@
+:host {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    text-align: left;
+}
+
+.main-content {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 100%;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    gap: 6px;
+    width: 200px;
+    flex-shrink: 0;
+    padding: 16px;
+    border-right: 1px solid #d1d5db;
+}
+
+.sidebar a {
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: #425572;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sidebar a:hover, .sidebar a:focus-visible, [aria-current] {
+    background: #e5efff;
+    color: #184daf;
+}
+
+.dashboard, .status {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 1300px;
+    margin: auto;
+    margin-block: 0;
+    padding: clamp(16px, 3vw, 48px);
+    align-content: start;
+}
+
+.status {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+h2, p {
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.2rem;
+}
+
+.status h2 {
+    grid-column: 1 / -1;
+    font-size: 1.8rem;
+}
+
+.status p, .directory, .announcements {
+    padding: 20px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px #172b490d;
+}
+
+.status p {
+    color: #526581;
+    border-top: 4px solid #3478ed;
+}
+
+.status p:nth-of-type(2) { border-color: #8560ce; }
+.status p:nth-of-type(3) { border-color: #eda539; }
+.status p:last-child { border-color: #0ca68d; }
+
+strong {
+    display: block;
+    color: #142d50;
+    font-size: 2rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+th {
+    background: #f3f6fb;
+}
+
+th, td, .announcements p {
+    padding: 12px;
+    border-bottom: 1px solid #e4ebf5;
+}
+
+.announcements p::before {
+    content: "•";
+    color: #008875;
+    margin-right: 10px;
+}
+
+@media (max-width: 940px) {
+    .dashboard { grid-template-columns: 100%; }
+    .status { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 680px) {
+    .main-content { flex-direction: column; }
+    .sidebar {
+        width: 100%;
+        flex-flow: row wrap;
+        border: none;
+        padding: 8px;
+    }
+    .sidebar a, th, td { padding: 8px; }
+    .status { gap: 8px; }
+    .status p { padding: 10px; font-size: .875rem; }
+}

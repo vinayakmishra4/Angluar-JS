@@ -1,0 +1,15 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font: 1rem/1.5 "Segoe UI", sans-serif;
+    background: #f3f6fb;
+    color: #172b49;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
