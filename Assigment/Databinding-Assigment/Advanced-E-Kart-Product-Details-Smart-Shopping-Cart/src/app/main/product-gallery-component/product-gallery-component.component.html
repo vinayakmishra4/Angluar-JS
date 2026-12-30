@@ -1,4 +1,43 @@
 <section class="product-gallery" aria-label="Samsung Galaxy S25 image gallery">
+  <div class="thumbnail-list" aria-label="Product thumbnails">
+    <button
+      type="button"
+      class="thumbnail-button"
+      [class.selected]="selectedThumbnail === 0"
+      [attr.aria-label]="thumbnails[0].alt"
+      (click)="selectImage(thumbnails[0], 0)"
+    >
+      <img [src]="thumbnails[0].src" [alt]="thumbnails[0].alt">
+    </button>
+    <button
+      type="button"
+      class="thumbnail-button"
+      [class.selected]="selectedThumbnail === 1"
+      [attr.aria-label]="thumbnails[1].alt"
+      (click)="selectImage(thumbnails[1], 1)"
+    >
+      <img [src]="thumbnails[1].src" [alt]="thumbnails[1].alt">
+    </button>
+    <button
+      type="button"
+      class="thumbnail-button"
+      [class.selected]="selectedThumbnail === 2"
+      [attr.aria-label]="thumbnails[2].alt"
+      (click)="selectImage(thumbnails[2], 2)"
+    >
+      <img [src]="thumbnails[2].src" [alt]="thumbnails[2].alt">
+    </button>
+    <button
+      type="button"
+      class="thumbnail-button"
+      [class.selected]="selectedThumbnail === 3"
+      [attr.aria-label]="thumbnails[3].alt"
+      (click)="selectImage(thumbnails[3], 3)"
+    >
+      <img [src]="thumbnails[3].src" [alt]="thumbnails[3].alt">
+    </button>
+  </div>
+
   <div class="main-image-container">
     <img
       class="main-image"
@@ -7,18 +46,7 @@
     >
   </div>
 
-  <div class="thumbnail-list" aria-label="Product thumbnails">
-    <div class="thumbnail-button">
-      <img [src]="thumbnails[0].src" [alt]="thumbnails[0].alt">
-    </div>
-    <div class="thumbnail-button">
-      <img [src]="thumbnails[1].src" [alt]="thumbnails[1].alt">
-    </div>
-    <div class="thumbnail-button">
-      <img [src]="thumbnails[2].src" [alt]="thumbnails[2].alt">
-    </div>
-    <div class="thumbnail-button">
-      <img [src]="thumbnails[3].src" [alt]="thumbnails[3].alt">
-    </div>
-  </div>
+  <button class="next" (click)="nextbutton()">  → </button>
+  <button class="pervious" (click)="pervoiusbutton()"> <- </button>
+
 </section>
