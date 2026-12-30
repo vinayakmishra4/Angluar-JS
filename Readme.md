@@ -2,12 +2,17 @@
 
 <div align="center">
 
-# 🅰️ Angular Course
+<img src="https://capsule-render.vercel.app/api?type=waving&color=DD0031&height=140&section=header" alt="Angular Learning banner" width="100%">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Angular_full_color_logo.svg/1200px-Angular_full_color_logo.svg.png" alt="Angular logo" width="120">
+
+# Angular Learning
 
 ![Welcome to my Angular learning journey](https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&pause=1000&color=DD0031&center=true&vCenter=true&width=600&height=45&lines=Welcome+to+my+Angular+learning+journey;Fast,+structured,+scalable+web+apps;One+component+at+a+time)
 
-![Modules Completed](https://img.shields.io/badge/Modules%20Completed-2-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![Last Updated](https://img.shields.io/github/last-commit/vinayakmishra4/Angluar-JS?style=for-the-badge&label=Last%20Updated&color=3178C6)
+![Modules Completed](https://img.shields.io/badge/Modules%20Completed-1-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![Level](https://img.shields.io/badge/Level-Beginner-28A745?style=for-the-badge)
+![Last Updated](https://img.shields.io/github/last-commit/vinayakmishra4/Angluar-JS?style=for-the-badge&label=Last%20Updated&color=555555)
 
 </div>
 
@@ -15,76 +20,28 @@
 
 ## 📑 Table of Contents
 
-1. [📖 Overview](#-overview)
-2. [📋 Course Info](#-course-info)
-3. [🧩 Topics Covered](#-topics-covered)
+1. [📋 Course Info](#-course-info)
+2. [💻 Tech Stack](#-tech-stack)
+3. [📚 Modules](#-modules)
+  - [🌟 Module 1: Introduction to Angular](#-module-1-introduction-to-angular)
 4. [🧰 Skills Gained](#-skills-gained)
-5. [💻 Tech Stack](#-tech-stack)
-6. [💡 Key Concepts](#-key-concepts)
-7. [🔗 Reference Links](#-reference-links)
-8. [🎯 Key Takeaways](#-key-takeaways)
-9. [🚀 Next Steps](#-next-steps)
-
----
-
-## 📖 Overview
-
-This repository documents my learning journey through an **Angular** course — Google's open-source, TypeScript-based framework for building modern, scalable single-page applications (SPAs). I took the course to build a solid foundation in front-end development and to understand how component-based applications are designed, structured, and maintained.
-
-<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+5. [🔑 Key Concepts](#-key-concepts)
+6. [🎯 Key Takeaways](#-key-takeaways)
+7. [🚀 Next Steps](#-next-steps)
+8. [🔗 Reference Links](#-reference-links)
 
 ---
 
 ## 📋 Course Info
 
-- 🎓 **Course Name:** Angular
-- 🏫 **Platform / Provider:** [PLATFORM, e.g. GeeksforGeeks, Coursera, Udemy]
-- ⏳ **Duration:** [DURATION, e.g. 4 weeks, 20 hours]
-- 📅 **Completion Status:** [Completed / In Progress] — [DATE]
+This repository documents my Angular training through chapter-wise README notes and detailed Word documentation, covering how modern, interactive web applications are built with Angular.
 
-<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
-
----
-
-## 🧩 Topics Covered
-
-### 🌟 Module 1: Introduction
-
-An overview of Angular, what you need to get started, and the core features and building blocks of the framework.
-
-- What Angular is and why it is used for modern web applications
-- Prerequisites: HTML, CSS, JavaScript, TypeScript, Node.js, and npm
-- Angular CLI and Angular workspace
-- Key features and main building blocks
-- Advantages and real-world applications
-- Angular vs. AngularJS
-
-📄 [Read the full notes](https://github.com/vinayakmishra4/Angluar-JS/blob/main/Intr0/Readme.md)
-
-### 🧱 Module 2: Components
-
-How Angular applications are built from small, reusable components, and why this architecture matters.
-
-- Component-based architecture
-- Main parts of a component: HTML template, TypeScript class, CSS selector, CSS styles, and NgModule (or standalone components)
-- Features and advantages: reusability, maintainability, separation of concerns, and testability
-- Components in a real-world application (e-commerce example)
-
-📄 [Read the full notes](https://github.com/vinayakmishra4/Angluar-JS/blob/main/Components/Readme.md)
-
-<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
-
----
-
-## 🧰 Skills Gained
-
-- ✅ Understanding how Angular and **single-page applications (SPAs)** work
-- ✅ Setting up an Angular environment with **Node.js, npm, and Angular CLI**
-- ✅ Organizing projects with **Angular workspaces**
-- ✅ Designing reusable, **component-based** user interfaces
-- ✅ Structuring components with a **template, TypeScript class, selector, and styles**
-- ✅ Applying **separation of concerns** for maintainable, testable code
-- ✅ Recognizing Angular's core building blocks — directives, services, dependency injection, pipes, routing, forms, and HTTP Client
+- 🎓 **Course Name:** Angular Training
+- 🏫 **Platform / Provider:** [PLATFORM / PROVIDER]
+- 📈 **Starting Level:** Beginner
+- ⏳ **Duration:** [DURATION]
+- 📅 **Status:** [Completed / In Progress] — [DATE]
+- 📂 **Format:** Chapter-wise README notes and Word documentation
 
 <p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
 
@@ -94,35 +51,80 @@ How Angular applications are built from small, reusable components, and why this
 
 <div align="center">
 
-![Tech Stack](https://skillicons.dev/icons?i=angular,ts,html,css,js,nodejs)
+![Tech stack icons](https://skillicons.dev/icons?i=angular,ts,html,css)
 
-**Angular • TypeScript • HTML • CSS • JavaScript • Node.js • npm • Angular CLI**
+**Angular • TypeScript • HTML • CSS**
 
 </div>
 
-<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
-
----
-
-## 💡 Key Concepts
-
-- 🧱 **Component-Based Architecture** — Applications are built from small, reusable components, each managing one part of the user interface.
-- 📄 **Templates** — HTML-based views that define the structure and presentation of the user interface.
-- 🔄 **Data Binding** — Connects component data with the template through interpolation, property binding, event binding, and two-way binding.
-- ✨ **Directives & Pipes** — Directives change the appearance or behavior of elements; pipes format displayed data such as dates, currency, and text.
-- 🔧 **Services & Dependency Injection** — Reusable logic lives in services, and the framework supplies them to the classes that need them.
-- 🧭 **Routing** — The Angular Router switches between views without reloading the page.
-- 📦 **Modules & Standalone Components** — NgModules group related features, while standalone components can be used without an NgModule.
-- ⌨️ **Angular CLI** — The official command-line tool for creating, developing, testing, and building applications.
+- **HTML** — defines the structure of the user interface
+- **CSS** — controls the visual appearance and layout
+- **TypeScript** — handles data and application logic
+- **Angular** — connects these technologies and provides the tools for building applications
 
 <p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
 
 ---
 
-## 🔗 Reference Links
+## 📚 Modules
 
-- 📘 [Course Page](INSERT_COURSE_LINK_HERE) — the course this repository documents
-- 📚 [Official Angular Documentation](https://angular.dev) — framework reference
+### 🌟 Module 1: Introduction to Angular
+
+> **Chapter 01 • Beginner Level** — the fundamentals of Angular and how modern, interactive web applications are built.
+
+**About this module**
+
+Angular is an open-source frontend framework maintained by Google. It uses TypeScript to build structured, interactive, and scalable web applications. This module introduces Angular's core concepts, its component-based architecture, and how HTML, CSS, and TypeScript work together to create a dynamic user interface.
+
+**What this module covers**
+
+- What Angular is and why developers use it — reusable components, data binding, built-in routing, form handling, reactive state, and scalability
+- The roles of HTML, CSS, TypeScript, and Angular in an application
+- Component-based architecture, illustrated with an e-commerce app (header and navigation, product list, product card, shopping cart, and footer)
+- Single Page Applications (SPAs) and how Angular updates content without a full page reload
+- The main building blocks: components, templates, data binding, directives, pipes, services, dependency injection, routing, signals, and HTTP Client
+- Where Angular is used — e-commerce platforms, employee management systems, banking and financial portals, admin dashboards, and online learning platforms
+
+**Practical examples**
+
+- 👋 **Hello Angular** — a welcome screen that shows application data through a template and styles it with CSS
+- 🛒 **E-commerce product card** — an interactive card that updates the cart count when Add to Cart is selected
+
+**Resources**
+
+- 📖 **README Source:** [Introduction — chapter notes](https://github.com/vinayakmishra4/Angluar-JS/tree/main/Tranning/Intoduction#readme)
+- 📄 **Document:** [Introduction to Angular — complete Word documentation](https://github.com/vinayakmishra4/Angluar-JS/blob/main/Documentation/01_Introduction_to_Angular.docx)
+
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+
+---
+
+## 🧰 Skills Gained
+
+- ✅ Explaining what Angular is and why developers use it
+- ✅ Identifying the roles of **HTML, CSS, TypeScript, and Angular** in an application
+- ✅ Recognizing the **main building blocks** of an Angular application
+- ✅ Understanding **component-based architecture** and why it improves reusability and maintainability
+- ✅ Explaining how a **Single Page Application (SPA)** works
+- ✅ Understanding how Angular connects **application logic** with the **user interface**
+- ✅ Following practical examples such as a Hello Angular screen and an interactive e-commerce product card
+
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+
+---
+
+## 🔑 Key Concepts
+
+- 🧱 **Components** — create reusable parts of the interface
+- 📄 **Templates** — define the content that is displayed
+- 🔄 **Data Binding** — connects component data with templates
+- ✨ **Directives** — extend or control the behavior of elements
+- 🎨 **Pipes** — transform values before they are displayed
+- 🔧 **Services** — share logic and data across components
+- 🔌 **Dependency Injection** — provides dependencies to application classes
+- 🧭 **Routing** — manages navigation between views
+- ⚡ **Signals** — manage reactive application state
+- 🌐 **HTTP Client** — communicates with backend APIs
 
 <p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
 
@@ -130,10 +132,11 @@ How Angular applications are built from small, reusable components, and why this
 
 ## 🎯 Key Takeaways
 
-- 🧱 Components are the fundamental building blocks of Angular applications — small, focused, and reusable.
-- 🔍 Separating structure (HTML), logic (TypeScript), and styling (CSS) keeps applications clean and easy to maintain.
-- ⚙️ Built-in tooling — CLI, routing, forms, HTTP, and dependency injection — supports scalable, well-organized applications.
-- 🧪 Components and services can be tested independently, which improves reliability.
+- 🧩 **Angular = Components + Templates + TypeScript + CSS + built-in development features.**
+- 🧱 Components break the interface into small, reusable parts that are easier to maintain, test, and extend.
+- 🌐 In a Single Page Application, only the changing content updates while shared elements such as the header and footer stay in place.
+- 🔄 Data binding and reactive state keep the interface in sync with application data.
+- 🛠️ Angular provides built-in tools for routing, forms, dependency injection, and API communication.
 
 <p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
 
@@ -141,18 +144,27 @@ How Angular applications are built from small, reusable components, and why this
 
 ## 🚀 Next Steps
 
-- [ ] Build a small end-to-end project (for example, an e-commerce or task-management app) that combines components, routing, forms, and API calls
-- [ ] Go deeper into RxJS and reactive programming
-- [ ] Learn to write unit tests for components and services
-- [ ] Connect Angular front ends to backend REST APIs to work toward full-stack projects
+- [ ] Run the Hello Angular and product card examples in a standalone Angular project
+- [ ] Complete the practice exercise from the chapter documentation and revise the key concepts
+- [ ] Continue with the next module and add its notes to this repository
+- [ ] Build a small end-to-end project (for example, an e-commerce app) using components, routing, forms, and API calls
 - [ ] Showcase the finished project in my portfolio
 
 <p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
 
 ---
 
+## 🔗 Reference Links
+
+- 📘 [Official Angular Documentation](https://angular.dev/overview) — framework reference
+- 📂 [Angular Training Repository](https://github.com/vinayakmishra4/Angluar-JS) — notes and documentation for every module
+
+<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
+
 <div align="center">
 
 ⭐ **Keep learning. Keep building.** ⭐
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=DD0031&height=120&section=footer" alt="Footer wave" width="100%">
 
 </div>
