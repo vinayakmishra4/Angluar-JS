@@ -4,7 +4,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=DD0031&height=140&section=header" alt="Angular Learning banner" width="100%">
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Angular_full_color_logo.svg/1200px-Angular_full_color_logo.svg.png" alt="Angular logo" width="120">
+<img src="https://angular.dev/assets/images/press-kit/angular_icon_gradient.gif" alt="Angular logo" width="120">
 
 # Angular Learning
 
@@ -29,21 +29,6 @@
 6. [🎯 Key Takeaways](#-key-takeaways)
 7. [🚀 Next Steps](#-next-steps)
 8. [🔗 Reference Links](#-reference-links)
-
----
-
-## 📋 Course Info
-
-This repository documents my Angular training through chapter-wise README notes and detailed Word documentation, covering how modern, interactive web applications are built with Angular.
-
-- 🎓 **Course Name:** Angular Training
-- 🏫 **Platform / Provider:** [PLATFORM / PROVIDER]
-- 📈 **Starting Level:** Beginner
-- ⏳ **Duration:** [DURATION]
-- 📅 **Status:** [Completed / In Progress] — [DATE]
-- 📂 **Format:** Chapter-wise README notes and Word documentation
-
-<p align="right"><a href="#readme-top">⬆️ Back to top</a></p>
 
 ---
 
