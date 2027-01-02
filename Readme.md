@@ -4,7 +4,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=DD0031&height=140&section=header" alt="Angular Learning banner" width="100%">
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Angular_full_color_logo.svg/1200px-Angular_full_color_logo.svg.png" alt="Angular logo" width="120">
+<img src="https://raw.githubusercontent.com/angular/angular/20.0.0/adev/src/assets/images/press-kit/angular_wordmark_gradient.png" alt="Angular logo" width="300">
 
 # Angular Learning
 
